@@ -32,7 +32,7 @@ data class LibraryAssetInfo(
   val mimeType: String?,
   @DoNotStrip
   @Keep
-  val byteSize: Double?,
+  val byteCount: Double?,
   @DoNotStrip
   @Keep
   val displayWidth: Double?,
@@ -64,7 +64,7 @@ data class LibraryAssetInfo(
       && Objects.deepEquals(this.kind, other.kind)
       && Objects.deepEquals(this.name, other.name)
       && Objects.deepEquals(this.mimeType, other.mimeType)
-      && Objects.deepEquals(this.byteSize, other.byteSize)
+      && Objects.deepEquals(this.byteCount, other.byteCount)
       && Objects.deepEquals(this.displayWidth, other.displayWidth)
       && Objects.deepEquals(this.displayHeight, other.displayHeight)
       && Objects.deepEquals(this.durationMs, other.durationMs)
@@ -80,7 +80,7 @@ data class LibraryAssetInfo(
       kind,
       name,
       mimeType,
-      byteSize,
+      byteCount,
       displayWidth,
       displayHeight,
       durationMs,
@@ -99,8 +99,8 @@ data class LibraryAssetInfo(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(id: String, kind: MediaKind, name: String?, mimeType: String?, byteSize: Double?, displayWidth: Double?, displayHeight: Double?, durationMs: Double?, capturedAt: java.time.Instant?, modifiedAt: java.time.Instant?, location: GeoLocation?, isFavorite: Boolean?): LibraryAssetInfo {
-      return LibraryAssetInfo(id, kind, name, mimeType, byteSize, displayWidth, displayHeight, durationMs, capturedAt, modifiedAt, location, isFavorite)
+    private fun fromCpp(id: String, kind: MediaKind, name: String?, mimeType: String?, byteCount: Double?, displayWidth: Double?, displayHeight: Double?, durationMs: Double?, capturedAt: java.time.Instant?, modifiedAt: java.time.Instant?, location: GeoLocation?, isFavorite: Boolean?): LibraryAssetInfo {
+      return LibraryAssetInfo(id, kind, name, mimeType, byteCount, displayWidth, displayHeight, durationMs, capturedAt, modifiedAt, location, isFavorite)
     }
   }
 }

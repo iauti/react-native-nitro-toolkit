@@ -57,7 +57,7 @@ internal object LibraryAssetReader {
         kind = MediaKind.fromMime(mimeType),
         name = it.optionalString(MediaStore.MediaColumns.DISPLAY_NAME),
         mimeType = mimeType,
-        byteSize = it.optionalLong(MediaStore.MediaColumns.SIZE)?.toDouble(),
+        byteCount = it.optionalLong(MediaStore.MediaColumns.SIZE)?.toDouble(),
         displayWidth = if (sideways) storedHeight else storedWidth,
         displayHeight = if (sideways) storedWidth else storedHeight,
         durationMs = (

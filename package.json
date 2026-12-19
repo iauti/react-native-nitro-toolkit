@@ -1,5 +1,5 @@
 {
-  "name": "react-native-nitro-filetoolkit-root",
+  "name": "react-native-nitro-toolkit-root",
   "version": "0.1.0",
   "private": true,
   "packageManager": "bun@1.3.3",
@@ -8,23 +8,23 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run --cwd packages/react-native-nitro-filetoolkit typescript && bun run --cwd packages/react-native-nitro-media-meta typescript",
+    "build": "bun run --cwd packages/react-native-nitro-filetoolkit typescript && bun run --cwd packages/react-native-nitro-media-meta typescript && bun run --cwd packages/react-native-nitro-zip typescript && bun run --cwd packages/react-native-nitro-share typescript && bun run --cwd packages/react-native-nitro-media-saver typescript && bun run --cwd packages/react-native-nitro-cookie-store typescript",
     "check:ci": "bun run check:generated && bun run test && bun run test:community && bun run test:release && bun run typecheck && bun run lint && bun run build && bun run --cwd apps/example verify:structure && bun run --cwd apps/example typecheck && bun run package:check",
-    "check:generated": "bun run specs && git diff --exit-code -- packages/react-native-nitro-filetoolkit/nitrogen packages/react-native-nitro-media-meta/nitrogen",
-    "lint": "bun run --cwd packages/react-native-nitro-filetoolkit lint-ci && bun run --cwd packages/react-native-nitro-media-meta lint-ci && bun run --cwd apps/example lint",
+    "check:generated": "bun run specs && git diff --exit-code -- 'packages/*/nitrogen'",
+    "lint": "bun run --cwd packages/react-native-nitro-filetoolkit lint-ci && bun run --cwd packages/react-native-nitro-media-meta lint-ci && bun run --cwd packages/react-native-nitro-zip lint-ci && bun run --cwd packages/react-native-nitro-share lint-ci && bun run --cwd packages/react-native-nitro-media-saver lint-ci && bun run --cwd packages/react-native-nitro-cookie-store lint-ci && bun run --cwd apps/example lint",
     "package:check": "bun run build && node scripts/validate-package.mjs",
-    "release": "./scripts/release.sh",
-    "release-it": "release-it",
-    "specs": "bun run --cwd packages/react-native-nitro-filetoolkit specs && bun run --cwd packages/react-native-nitro-media-meta specs",
-    "test": "bun run --cwd packages/react-native-nitro-filetoolkit test && bun run --cwd packages/react-native-nitro-media-meta test",
+    "release": "changeset publish",
+    "specs": "bun run --cwd packages/react-native-nitro-filetoolkit specs && bun run --cwd packages/react-native-nitro-media-meta specs && bun run --cwd packages/react-native-nitro-zip specs && bun run --cwd packages/react-native-nitro-share specs && bun run --cwd packages/react-native-nitro-media-saver specs && bun run --cwd packages/react-native-nitro-cookie-store specs",
+    "test": "bun run --cwd packages/react-native-nitro-filetoolkit test && bun run --cwd packages/react-native-nitro-media-meta test && bun run --cwd packages/react-native-nitro-zip test && bun run --cwd packages/react-native-nitro-share test && bun run --cwd packages/react-native-nitro-media-saver test && bun run --cwd packages/react-native-nitro-cookie-store test",
     "test:community": "node --test tests/community-files.test.mjs",
-    "test:release": "node --test tests/release-script.test.mjs tests/typescript-build.test.mjs",
-    "typecheck": "bun run --cwd packages/react-native-nitro-filetoolkit typecheck && bun run --cwd packages/react-native-nitro-media-meta typecheck"
+    "test:release": "node --test tests/typescript-build.test.mjs",
+    "typecheck": "bun run --cwd packages/react-native-nitro-filetoolkit typecheck && bun run --cwd packages/react-native-nitro-media-meta typecheck && bun run --cwd packages/react-native-nitro-zip typecheck && bun run --cwd packages/react-native-nitro-share typecheck && bun run --cwd packages/react-native-nitro-media-saver typecheck && bun run --cwd packages/react-native-nitro-cookie-store typecheck",
+    "changeset": "changeset",
+    "version": "changeset version && bun install --lockfile-only"
   },
   "devDependencies": {
-    "@release-it/bumper": "^8.0.0",
-    "@release-it/conventional-changelog": "^12.0.0",
-    "release-it": "^21.0.0",
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.1.0",
     "yaml": "^2.9.0"
   },
   "patchedDependencies": {

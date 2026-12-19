@@ -27,6 +27,45 @@ const packages = [
       'nitrogen/generated/ios/NitroMediaMetaAutolinking.mm',
     ],
   },
+  {
+    directory: 'packages/react-native-nitro-zip',
+    required: [
+      'NitroZip.podspec',
+      'cpp/HybridZipArchiver.hpp',
+      'cpp/ZipReader.cpp',
+      'cpp/ZipWriter.cpp',
+      'nitrogen/generated/android/NitroZipOnLoad.cpp',
+      'nitrogen/generated/ios/NitroZipAutolinking.mm',
+    ],
+  },
+  {
+    directory: 'packages/react-native-nitro-share',
+    required: [
+      'NitroShare.podspec',
+      'ios/HybridFileSharer.swift',
+      'android/src/main/res/xml/nitro_share_paths.xml',
+      'nitrogen/generated/android/NitroShareOnLoad.cpp',
+      'nitrogen/generated/ios/NitroShareAutolinking.mm',
+    ],
+  },
+  {
+    directory: 'packages/react-native-nitro-media-saver',
+    required: [
+      'NitroMediaSaver.podspec',
+      'ios/HybridMediaLibraryWriter.swift',
+      'nitrogen/generated/android/NitroMediaSaverOnLoad.cpp',
+      'nitrogen/generated/ios/NitroMediaSaverAutolinking.mm',
+    ],
+  },
+  {
+    directory: 'packages/react-native-nitro-cookie-store',
+    required: [
+      'NitroCookieStore.podspec',
+      'ios/HybridCookieStore.swift',
+      'nitrogen/generated/android/NitroCookieStoreOnLoad.cpp',
+      'nitrogen/generated/ios/NitroCookieStoreAutolinking.mm',
+    ],
+  },
 ]
 const requiredInEveryPackage = [
   'LICENSE',

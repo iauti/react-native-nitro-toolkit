@@ -43,7 +43,7 @@ describe('MediaMeta.inspect', () => {
     expect(info.kind).toBe('video');
     expect(info.name).toBe('clip.mp4');
     expect(info.mimeType).toBe('video/mp4');
-    expect(info.byteSize).toBe(atob(clipMp4Base64).length);
+    expect(info.byteCount).toBe(atob(clipMp4Base64).length);
     expect(info.durationMs).toBeGreaterThan(450);
     expect(info.durationMs).toBeLessThan(600);
     expect(info.video?.width).toBe(64);
@@ -120,7 +120,7 @@ describe('MediaMeta.inspect', () => {
     const info = await MediaMeta.inspect(text.uri);
     expect(info.kind).toBe('unknown');
     expect(info.name).toBe('notes.txt');
-    expect(info.byteSize).toBe('not media'.length);
+    expect(info.byteCount).toBe('not media'.length);
     expect(info.video).toBeUndefined();
     expect(info.image).toBeUndefined();
   });
@@ -140,7 +140,7 @@ describe('MediaMeta.inspectLibraryAsset', () => {
     expect(row?.id).toBe(id);
     expect(row?.kind).toBe('image');
     expect(row?.mimeType).toBe('image/jpeg');
-    expect(row?.byteSize).toBe(atob(photoJpegBase64).length);
+    expect(row?.byteCount).toBe(atob(photoJpegBase64).length);
     // 16×8 stored, turned by 90°.
     expect(row?.displayWidth).toBe(8);
     expect(row?.displayHeight).toBe(16);

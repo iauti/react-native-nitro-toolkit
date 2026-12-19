@@ -1,0 +1,26 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "zip"
+  ],
+  "ios": {
+    "iosModuleName": "NitroZip"
+  },
+  "android": {
+    "androidNamespace": [
+      "zip"
+    ],
+    "androidCxxLibName": "NitroZip"
+  },
+  "autolinking": {
+    "ZipArchiver": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridZipArchiver"
+      }
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}

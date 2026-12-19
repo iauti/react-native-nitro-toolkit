@@ -18,7 +18,7 @@ public extension LibraryAssetInfo {
   /**
    * Create a new instance of `LibraryAssetInfo`.
    */
-  init(id: String, kind: MediaKind, name: String?, mimeType: String?, byteSize: Double?, displayWidth: Double?, displayHeight: Double?, durationMs: Double?, capturedAt: Date?, modifiedAt: Date?, location: GeoLocation?, isFavorite: Bool?) {
+  init(id: String, kind: MediaKind, name: String?, mimeType: String?, byteCount: Double?, displayWidth: Double?, displayHeight: Double?, durationMs: Double?, capturedAt: Date?, modifiedAt: Date?, location: GeoLocation?, isFavorite: Bool?) {
     self.init(std.string(id), kind, { () -> bridge.std__optional_std__string_ in
       if let __unwrappedValue = name {
         return bridge.create_std__optional_std__string_(std.string(__unwrappedValue))
@@ -32,7 +32,7 @@ public extension LibraryAssetInfo {
         return .init()
       }
     }(), { () -> bridge.std__optional_double_ in
-      if let __unwrappedValue = byteSize {
+      if let __unwrappedValue = byteCount {
         return bridge.create_std__optional_double_(__unwrappedValue)
       } else {
         return .init()
@@ -117,10 +117,10 @@ public extension LibraryAssetInfo {
   }
   
   @inline(__always)
-  var byteSize: Double? {
+  var byteCount: Double? {
     return { () -> Double? in
-      if bridge.has_value_std__optional_double_(self.__byteSize) {
-        let __unwrapped = bridge.get_std__optional_double_(self.__byteSize)
+      if bridge.has_value_std__optional_double_(self.__byteCount) {
+        let __unwrapped = bridge.get_std__optional_double_(self.__byteCount)
         return __unwrapped
       } else {
         return nil

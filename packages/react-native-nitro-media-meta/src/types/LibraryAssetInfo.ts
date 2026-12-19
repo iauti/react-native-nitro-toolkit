@@ -6,7 +6,7 @@ import type { MediaKind } from './MediaKind'
  * database without opening the file.
  *
  * On iOS an asset edited in Photos describes the edited version: `mimeType` and
- * `byteSize` come from the rendered file, the same one that the dimensions and
+ * `byteCount` come from the rendered file, the same one that the dimensions and
  * duration describe. Only `name` stays the name of the original file.
  *
  * @see `MediaInspector.inspectLibraryAsset`
@@ -23,7 +23,7 @@ export interface LibraryAssetInfo {
    * Size in bytes. On iOS this comes from an undocumented Photos field and
    * can be missing; for an iCloud-only asset it is the cloud size.
    */
-  readonly byteSize?: number
+  readonly byteCount?: number
   /**
    * Width in pixels as displayed, with orientation already applied (unlike
    * `ImageInfo.width`). Missing for Android photo picker URIs below API 34,

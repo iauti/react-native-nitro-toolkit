@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 /// Directory-entry facts of a file: no bytes of the file are read.
 struct FileAttributes {
   let name: String?
-  let byteSize: Double?
+  let byteCount: Double?
   let modifiedAt: Date?
   let contentType: UTType?
 
@@ -31,7 +31,7 @@ struct FileAttributes {
       throw MediaMetaError.permission("no read access to \(url.path)")
     }
     name = values.name
-    byteSize = values.fileSize.map(Double.init)
+    byteCount = values.fileSize.map(Double.init)
     modifiedAt = values.contentModificationDate
     contentType = values.contentType ?? UTType(filenameExtension: url.pathExtension)
   }

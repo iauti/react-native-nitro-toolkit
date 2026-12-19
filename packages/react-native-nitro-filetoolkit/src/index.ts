@@ -1,5 +1,8 @@
+export { getFileToolkitErrorCode, type FileToolkitErrorCode } from './errors'
+export { fetchBase64 } from './fetchBase64'
 export { FileToolkit } from './FileToolkit'
 
+export type { Base64Content, FetchBase64Options } from './fetchBase64'
 export type { FileReader } from './specs/FileReader.nitro'
 export type { FileSystem } from './specs/FileSystem.nitro'
 export type { FileToolkitFactory } from './specs/FileToolkitFactory.nitro'
@@ -39,4 +42,3 @@ export type {
   WriteMode,
   WriteTextOptions,
 } from './types/FileOptions'
-export type { ListenerSubscription } from './types/ListenerSubscription'

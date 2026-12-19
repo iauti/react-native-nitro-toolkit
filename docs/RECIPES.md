@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Locations and policies](CONCEPTS.md) · [API](API.md)
 
-Complete setup in the [quick start](../README.md#install) first. Each code block
+Complete setup in the [quick start](../packages/react-native-nitro-filetoolkit/README.md#install) first. Each code block
 below is independent and includes its imports. Call exported functions from an
 async handler and catch failures at the UI boundary. These examples require a
 native app; they cannot execute in Node.js, Expo Go, or a web browser.

@@ -134,10 +134,7 @@ final class HybridFileSystem: HybridFileSystemSpec {
       guard data.count <= limit else {
         throw FileToolkitError.limitExceeded("file exceeds maxByteCount")
       }
-      guard let text = String(data: data, encoding: Self.stringEncoding(options.encoding)) else {
-        throw FileToolkitError.invalidOperation("file is not valid \(options.encoding.stringValue) text")
-      }
-      return text
+      return try TextCoder.decode(data, as: options.encoding)
     }
   }
 
@@ -149,9 +146,7 @@ final class HybridFileSystem: HybridFileSystemSpec {
       } else {
         try resolver.url(from: options.destination)
       }
-      guard let data = options.text.data(using: Self.stringEncoding(options.encoding)) else {
-        throw FileToolkitError.invalidOperation("text cannot be encoded as \(options.encoding.stringValue)")
-      }
+      let data = try TextCoder.encode(options.text, as: options.encoding)
       try FileOperations.prepareParent(
         of: destination,
         create: options.createParentDirectories,
@@ -377,14 +372,6 @@ final class HybridFileSystem: HybridFileSystemSpec {
       atomicity: atomicity,
       fileManager: fileManager
     )
-  }
-
-  private static func stringEncoding(_ encoding: TextEncoding) -> String.Encoding {
-    switch encoding {
-    case .utf8: return .utf8
-    case .utf16le: return .utf16LittleEndian
-    case .utf16be: return .utf16BigEndian
-    }
   }
 
   private static func checkedInt(_ value: UInt64, name: String) throws -> Int {

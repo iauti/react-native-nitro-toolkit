@@ -1,0 +1,30 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "cookiestore"
+  ],
+  "ios": {
+    "iosModuleName": "NitroCookieStore"
+  },
+  "android": {
+    "androidNamespace": [
+      "cookiestore"
+    ],
+    "androidCxxLibName": "NitroCookieStore"
+  },
+  "autolinking": {
+    "CookieStore": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridCookieStore"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridCookieStore"
+      }
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}

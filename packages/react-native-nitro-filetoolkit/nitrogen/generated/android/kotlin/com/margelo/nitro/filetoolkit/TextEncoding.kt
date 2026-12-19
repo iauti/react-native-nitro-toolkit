@@ -18,7 +18,8 @@ import com.facebook.proguard.annotations.DoNotStrip
 enum class TextEncoding(@DoNotStrip @Keep val value: Int) {
   UTF_8(0),
   UTF_16LE(1),
-  UTF_16BE(2);
+  UTF_16BE(2),
+  BASE64(3);
 
   companion object
 }

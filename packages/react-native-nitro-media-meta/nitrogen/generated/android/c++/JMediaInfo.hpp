@@ -56,8 +56,8 @@ namespace margelo::nitro::mediameta {
       jni::local_ref<jni::JString> name = this->getFieldValue(fieldName);
       static const auto fieldMimeType = clazz->getField<jni::JString>("mimeType");
       jni::local_ref<jni::JString> mimeType = this->getFieldValue(fieldMimeType);
-      static const auto fieldByteSize = clazz->getField<jni::JDouble>("byteSize");
-      jni::local_ref<jni::JDouble> byteSize = this->getFieldValue(fieldByteSize);
+      static const auto fieldByteCount = clazz->getField<jni::JDouble>("byteCount");
+      jni::local_ref<jni::JDouble> byteCount = this->getFieldValue(fieldByteCount);
       static const auto fieldModifiedAt = clazz->getField<JInstant>("modifiedAt");
       jni::local_ref<JInstant> modifiedAt = this->getFieldValue(fieldModifiedAt);
       static const auto fieldKind = clazz->getField<JMediaKind>("kind");
@@ -82,7 +82,7 @@ namespace margelo::nitro::mediameta {
         uri->toStdString(),
         name != nullptr ? std::make_optional(name->toStdString()) : std::nullopt,
         mimeType != nullptr ? std::make_optional(mimeType->toStdString()) : std::nullopt,
-        byteSize != nullptr ? std::make_optional(byteSize->value()) : std::nullopt,
+        byteCount != nullptr ? std::make_optional(byteCount->value()) : std::nullopt,
         modifiedAt != nullptr ? std::make_optional(modifiedAt->toChrono()) : std::nullopt,
         kind->toCpp(),
         capturedAt != nullptr ? std::make_optional(capturedAt->toChrono()) : std::nullopt,
@@ -110,7 +110,7 @@ namespace margelo::nitro::mediameta {
         jni::make_jstring(value.uri),
         value.name.has_value() ? jni::make_jstring(value.name.value()) : nullptr,
         value.mimeType.has_value() ? jni::make_jstring(value.mimeType.value()) : nullptr,
-        value.byteSize.has_value() ? jni::JDouble::valueOf(value.byteSize.value()) : nullptr,
+        value.byteCount.has_value() ? jni::JDouble::valueOf(value.byteCount.value()) : nullptr,
         value.modifiedAt.has_value() ? JInstant::fromChrono(value.modifiedAt.value()) : nullptr,
         JMediaKind::fromCpp(value.kind),
         value.capturedAt.has_value() ? JInstant::fromChrono(value.capturedAt.value()) : nullptr,

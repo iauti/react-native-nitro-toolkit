@@ -1,6 +1,6 @@
 # Alternatives
 
-[Documentation](README.md) · [Quick start](../README.md)
+[Documentation](README.md) · [Quick start](../packages/react-native-nitro-filetoolkit/README.md)
 
 Choose by the operations your app needs today. This comparison was reviewed
 against upstream documentation on **2026-09-22**. It is a capability guide, not
@@ -30,10 +30,12 @@ not evidence of a measured speed advantage over these alternatives.
 
 ## Where it does not fit yet
 
-Use an existing transfer/archive/media integration when you need downloads,
-uploads, ZIP, sharing, Photos, or MediaStore now. The `downloads` managed root
-is only a local app folder. There is no HTTP client, background task manager,
-file watcher, bundled picker, or built-in Jest filesystem mock.
+Use an existing transfer library when you need downloads or uploads. The
+`downloads` managed root is only a local app folder. There is no background task
+manager, file watcher, bundled picker, or built-in Jest filesystem mock.
+
+ZIP, sharing, Photos/MediaStore and cookies are in the
+[other packages](../README.md#packages) of this repository.
 
 Moving an existing app requires reviewing behavior as well as renaming methods.
 See the [migration guide](MIGRATION.md) before replacing another package.

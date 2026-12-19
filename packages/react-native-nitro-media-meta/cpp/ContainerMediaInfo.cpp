@@ -102,7 +102,7 @@ OptionalMediaInfo readContainerMediaInfo(int fd) noexcept {
     std::optional<std::chrono::system_clock::time_point> capturedAt;
     if (header->capturedAtMs) capturedAt = timePoint(*header->capturedAtMs);
 
-    return MediaInfo(/* uri */ "", /* name */ std::nullopt, /* mimeType */ std::nullopt, /* byteSize */ std::nullopt,
+    return MediaInfo(/* uri */ "", /* name */ std::nullopt, /* mimeType */ std::nullopt, /* byteCount */ std::nullopt,
                      /* modifiedAt */ std::nullopt, video ? MediaKind::VIDEO : MediaKind::AUDIO, capturedAt, location,
                      header->durationMs, header->bitRate, /* image */ std::nullopt, video, audio,
                      MediaTags(header->title, header->artist, header->album, header->make, header->model,

@@ -96,7 +96,7 @@ internal class MediaSource private constructor(
     if (!file.canRead()) throw MediaMetaException.permission("no read access to ${file.path}")
     return SourceAttributes(
       name = file.name,
-      byteSize = stat.st_size,
+      byteCount = stat.st_size,
       // `lastModified()` returns 0 when the time cannot be read.
       modifiedAt = file.lastModified().takeIf { it > 0 }?.let(Instant::ofEpochMilli),
       mimeType = mimeTypeFromFileName(file.name),
@@ -124,13 +124,13 @@ internal class MediaSource private constructor(
         ?: it.optionalLong(MediaStore.MediaColumns.DATE_MODIFIED)?.let(Instant::ofEpochSecond)
       return SourceAttributes(
         name = name,
-        byteSize = it.optionalLong(OpenableColumns.SIZE),
+        byteCount = it.optionalLong(OpenableColumns.SIZE),
         modifiedAt = modifiedAt,
         mimeType = resolver.getType(uri) ?: name?.let(::mimeTypeFromFileName),
       )
     }
     // ponytail: provider without a metadata row; the readers still try the bytes.
-    return SourceAttributes(name = uri.lastPathSegment, byteSize = null, modifiedAt = null, mimeType = resolver.getType(uri))
+    return SourceAttributes(name = uri.lastPathSegment, byteCount = null, modifiedAt = null, mimeType = resolver.getType(uri))
   }
 
   companion object {

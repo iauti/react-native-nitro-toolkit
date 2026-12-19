@@ -61,7 +61,7 @@ namespace margelo::nitro::mediameta {
     std::string uri     SWIFT_PRIVATE;
     std::optional<std::string> name     SWIFT_PRIVATE;
     std::optional<std::string> mimeType     SWIFT_PRIVATE;
-    std::optional<double> byteSize     SWIFT_PRIVATE;
+    std::optional<double> byteCount     SWIFT_PRIVATE;
     std::optional<std::chrono::system_clock::time_point> modifiedAt     SWIFT_PRIVATE;
     MediaKind kind     SWIFT_PRIVATE;
     std::optional<std::chrono::system_clock::time_point> capturedAt     SWIFT_PRIVATE;
@@ -75,7 +75,7 @@ namespace margelo::nitro::mediameta {
 
   public:
     MediaInfo() = default;
-    explicit MediaInfo(std::string uri, std::optional<std::string> name, std::optional<std::string> mimeType, std::optional<double> byteSize, std::optional<std::chrono::system_clock::time_point> modifiedAt, MediaKind kind, std::optional<std::chrono::system_clock::time_point> capturedAt, std::optional<GeoLocation> location, std::optional<double> durationMs, std::optional<double> bitRate, std::optional<ImageInfo> image, std::optional<VideoTrackInfo> video, std::optional<AudioTrackInfo> audio, MediaTags tags): uri(uri), name(name), mimeType(mimeType), byteSize(byteSize), modifiedAt(modifiedAt), kind(kind), capturedAt(capturedAt), location(location), durationMs(durationMs), bitRate(bitRate), image(image), video(video), audio(audio), tags(tags) {}
+    explicit MediaInfo(std::string uri, std::optional<std::string> name, std::optional<std::string> mimeType, std::optional<double> byteCount, std::optional<std::chrono::system_clock::time_point> modifiedAt, MediaKind kind, std::optional<std::chrono::system_clock::time_point> capturedAt, std::optional<GeoLocation> location, std::optional<double> durationMs, std::optional<double> bitRate, std::optional<ImageInfo> image, std::optional<VideoTrackInfo> video, std::optional<AudioTrackInfo> audio, MediaTags tags): uri(uri), name(name), mimeType(mimeType), byteCount(byteCount), modifiedAt(modifiedAt), kind(kind), capturedAt(capturedAt), location(location), durationMs(durationMs), bitRate(bitRate), image(image), video(video), audio(audio), tags(tags) {}
 
   public:
     friend bool operator==(const MediaInfo& lhs, const MediaInfo& rhs) = default;
@@ -94,7 +94,7 @@ namespace margelo::nitro {
         JSIConverter<std::string>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "name"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))),
-        JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteSize"))),
+        JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteCount"))),
         JSIConverter<std::optional<std::chrono::system_clock::time_point>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "modifiedAt"))),
         JSIConverter<margelo::nitro::mediameta::MediaKind>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))),
         JSIConverter<std::optional<std::chrono::system_clock::time_point>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "capturedAt"))),
@@ -112,7 +112,7 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "uri"), JSIConverter<std::string>::toJSI(runtime, arg.uri));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "name"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.name));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "mimeType"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.mimeType));
-      obj.setProperty(runtime, PropNameIDCache::get(runtime, "byteSize"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.byteSize));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "byteCount"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.byteCount));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "modifiedAt"), JSIConverter<std::optional<std::chrono::system_clock::time_point>>::toJSI(runtime, arg.modifiedAt));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<margelo::nitro::mediameta::MediaKind>::toJSI(runtime, arg.kind));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "capturedAt"), JSIConverter<std::optional<std::chrono::system_clock::time_point>>::toJSI(runtime, arg.capturedAt));
@@ -136,7 +136,7 @@ namespace margelo::nitro {
       if (!JSIConverter<std::string>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "uri")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "name")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType")))) return false;
-      if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteSize")))) return false;
+      if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteCount")))) return false;
       if (!JSIConverter<std::optional<std::chrono::system_clock::time_point>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "modifiedAt")))) return false;
       if (!JSIConverter<margelo::nitro::mediameta::MediaKind>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "kind")))) return false;
       if (!JSIConverter<std::optional<std::chrono::system_clock::time_point>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "capturedAt")))) return false;

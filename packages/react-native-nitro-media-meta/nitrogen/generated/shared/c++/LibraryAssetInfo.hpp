@@ -50,7 +50,7 @@ namespace margelo::nitro::mediameta {
     MediaKind kind     SWIFT_PRIVATE;
     std::optional<std::string> name     SWIFT_PRIVATE;
     std::optional<std::string> mimeType     SWIFT_PRIVATE;
-    std::optional<double> byteSize     SWIFT_PRIVATE;
+    std::optional<double> byteCount     SWIFT_PRIVATE;
     std::optional<double> displayWidth     SWIFT_PRIVATE;
     std::optional<double> displayHeight     SWIFT_PRIVATE;
     std::optional<double> durationMs     SWIFT_PRIVATE;
@@ -61,7 +61,7 @@ namespace margelo::nitro::mediameta {
 
   public:
     LibraryAssetInfo() = default;
-    explicit LibraryAssetInfo(std::string id, MediaKind kind, std::optional<std::string> name, std::optional<std::string> mimeType, std::optional<double> byteSize, std::optional<double> displayWidth, std::optional<double> displayHeight, std::optional<double> durationMs, std::optional<std::chrono::system_clock::time_point> capturedAt, std::optional<std::chrono::system_clock::time_point> modifiedAt, std::optional<GeoLocation> location, std::optional<bool> isFavorite): id(id), kind(kind), name(name), mimeType(mimeType), byteSize(byteSize), displayWidth(displayWidth), displayHeight(displayHeight), durationMs(durationMs), capturedAt(capturedAt), modifiedAt(modifiedAt), location(location), isFavorite(isFavorite) {}
+    explicit LibraryAssetInfo(std::string id, MediaKind kind, std::optional<std::string> name, std::optional<std::string> mimeType, std::optional<double> byteCount, std::optional<double> displayWidth, std::optional<double> displayHeight, std::optional<double> durationMs, std::optional<std::chrono::system_clock::time_point> capturedAt, std::optional<std::chrono::system_clock::time_point> modifiedAt, std::optional<GeoLocation> location, std::optional<bool> isFavorite): id(id), kind(kind), name(name), mimeType(mimeType), byteCount(byteCount), displayWidth(displayWidth), displayHeight(displayHeight), durationMs(durationMs), capturedAt(capturedAt), modifiedAt(modifiedAt), location(location), isFavorite(isFavorite) {}
 
   public:
     friend bool operator==(const LibraryAssetInfo& lhs, const LibraryAssetInfo& rhs) = default;
@@ -81,7 +81,7 @@ namespace margelo::nitro {
         JSIConverter<margelo::nitro::mediameta::MediaKind>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "name"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))),
-        JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteSize"))),
+        JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteCount"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "displayWidth"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "displayHeight"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "durationMs"))),
@@ -97,7 +97,7 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<margelo::nitro::mediameta::MediaKind>::toJSI(runtime, arg.kind));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "name"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.name));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "mimeType"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.mimeType));
-      obj.setProperty(runtime, PropNameIDCache::get(runtime, "byteSize"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.byteSize));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "byteCount"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.byteCount));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "displayWidth"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.displayWidth));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "displayHeight"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.displayHeight));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "durationMs"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.durationMs));
@@ -119,7 +119,7 @@ namespace margelo::nitro {
       if (!JSIConverter<margelo::nitro::mediameta::MediaKind>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "kind")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "name")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType")))) return false;
-      if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteSize")))) return false;
+      if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "byteCount")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "displayWidth")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "displayHeight")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "durationMs")))) return false;

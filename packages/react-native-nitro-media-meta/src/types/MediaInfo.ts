@@ -28,7 +28,7 @@ export interface MediaInfo {
   /** MIME type from the provider or the file extension. */
   readonly mimeType?: string
   /** Size in bytes, when the source reports one. */
-  readonly byteSize?: number
+  readonly byteCount?: number
   /** When the file itself was last modified. */
   readonly modifiedAt?: Date
   readonly kind: MediaKind

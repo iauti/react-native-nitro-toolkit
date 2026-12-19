@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for improving React Native Nitro File Toolkit. Keep changes focused,
+Thanks for improving React Native Nitro Toolkit. Keep changes focused,
 typed, and consistent across iOS and Android.
 
 ## Set up the repository
@@ -12,8 +12,8 @@ Requirements:
 - Xcode for iOS work or Android Studio/JDK for Android work
 
 ```bash
-git clone https://github.com/iauti/react-native-nitro-filetoolkit.git
-cd react-native-nitro-filetoolkit
+git clone https://github.com/iauti/react-native-nitro-toolkit.git
+cd react-native-nitro-toolkit
 bun install --frozen-lockfile
 bun run check:ci
 ```
@@ -58,6 +58,10 @@ bun run --cwd apps/example harness -- --harnessRunner android
 ```
 
 ## Pull requests
+
+Add a changeset with `bun run changeset`: it sets the version step and the
+changelog line. For a change that does not affect users, run
+`bun run changeset --empty`.
 
 Explain the user-facing behavior, platform differences, tests, and generated
 binding changes. Keep unrelated formatting or dependency updates out of the

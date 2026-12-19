@@ -32,7 +32,7 @@ enum LibraryAssetReader {
       kind: MediaKind.fromPHAssetMediaType(asset.mediaType),
       name: original?.originalFilename,
       mimeType: current.flatMap { UTType($0.uniformTypeIdentifier)?.preferredMIMEType },
-      byteSize: current?.fileSize,
+      byteCount: current?.fileSize,
       displayWidth: Double(asset.pixelWidth),
       displayHeight: Double(asset.pixelHeight),
       durationMs: hasDuration ? asset.duration * millisPerSecond : nil,

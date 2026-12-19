@@ -1,0 +1,30 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "mediasaver"
+  ],
+  "ios": {
+    "iosModuleName": "NitroMediaSaver"
+  },
+  "android": {
+    "androidNamespace": [
+      "mediasaver"
+    ],
+    "androidCxxLibName": "NitroMediaSaver"
+  },
+  "autolinking": {
+    "MediaLibraryWriter": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridMediaLibraryWriter"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridMediaLibraryWriter"
+      }
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}

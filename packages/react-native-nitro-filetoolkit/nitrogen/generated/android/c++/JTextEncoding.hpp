@@ -51,6 +51,9 @@ namespace margelo::nitro::filetoolkit {
         case TextEncoding::UTF_16BE:
           static const auto fieldUTF_16BE = clazz->getStaticField<JTextEncoding>("UTF_16BE");
           return clazz->getStaticFieldValue(fieldUTF_16BE);
+        case TextEncoding::BASE64:
+          static const auto fieldBASE64 = clazz->getStaticField<JTextEncoding>("BASE64");
+          return clazz->getStaticFieldValue(fieldBASE64);
         default:
           std::string stringValue = std::to_string(static_cast<int>(value));
           throw std::invalid_argument("Invalid enum value (" + stringValue + "!");

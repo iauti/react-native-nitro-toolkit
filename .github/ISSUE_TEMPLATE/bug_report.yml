@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve React Native Nitro File Toolkit. For security
+        Thanks for helping improve React Native Nitro Toolkit. For security
         vulnerabilities, use the private security advisory link instead.
 
   - type: textarea

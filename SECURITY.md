@@ -8,7 +8,7 @@ first stable release, upgrade to the newest `0.x` release to receive fixes.
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability. Use GitHub's private
-[security advisory form](https://github.com/iauti/react-native-nitro-filetoolkit/security/advisories/new)
+[security advisory form](https://github.com/iauti/react-native-nitro-toolkit/security/advisories/new)
 and include:
 
 - affected package and version;

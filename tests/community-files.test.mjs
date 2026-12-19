@@ -37,7 +37,7 @@ test('issue configuration directs private security reports correctly', async () 
     config.contact_links.some(
       ({ url }) =>
         url ===
-        'https://github.com/iauti/react-native-nitro-filetoolkit/security/advisories/new',
+        'https://github.com/iauti/react-native-nitro-toolkit/security/advisories/new',
     ),
   )
 })

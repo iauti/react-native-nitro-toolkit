@@ -20,7 +20,7 @@ class HybridMediaInspector : HybridMediaInspectorSpec() {
       uri = uri,
       name = attributes.name,
       mimeType = attributes.mimeType,
-      byteSize = attributes.byteSize?.toDouble(),
+      byteCount = attributes.byteCount?.toDouble(),
       modifiedAt = attributes.modifiedAt,
       kind = details.kind,
       capturedAt = details.capturedAt,

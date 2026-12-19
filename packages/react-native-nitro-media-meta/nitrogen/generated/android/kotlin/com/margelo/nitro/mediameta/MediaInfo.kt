@@ -29,7 +29,7 @@ data class MediaInfo(
   val mimeType: String?,
   @DoNotStrip
   @Keep
-  val byteSize: Double?,
+  val byteCount: Double?,
   @DoNotStrip
   @Keep
   val modifiedAt: java.time.Instant?,
@@ -69,7 +69,7 @@ data class MediaInfo(
     return Objects.deepEquals(this.uri, other.uri)
       && Objects.deepEquals(this.name, other.name)
       && Objects.deepEquals(this.mimeType, other.mimeType)
-      && Objects.deepEquals(this.byteSize, other.byteSize)
+      && Objects.deepEquals(this.byteCount, other.byteCount)
       && Objects.deepEquals(this.modifiedAt, other.modifiedAt)
       && Objects.deepEquals(this.kind, other.kind)
       && Objects.deepEquals(this.capturedAt, other.capturedAt)
@@ -87,7 +87,7 @@ data class MediaInfo(
       uri,
       name,
       mimeType,
-      byteSize,
+      byteCount,
       modifiedAt,
       kind,
       capturedAt,
@@ -109,8 +109,8 @@ data class MediaInfo(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(uri: String, name: String?, mimeType: String?, byteSize: Double?, modifiedAt: java.time.Instant?, kind: MediaKind, capturedAt: java.time.Instant?, location: GeoLocation?, durationMs: Double?, bitRate: Double?, image: ImageInfo?, video: VideoTrackInfo?, audio: AudioTrackInfo?, tags: MediaTags): MediaInfo {
-      return MediaInfo(uri, name, mimeType, byteSize, modifiedAt, kind, capturedAt, location, durationMs, bitRate, image, video, audio, tags)
+    private fun fromCpp(uri: String, name: String?, mimeType: String?, byteCount: Double?, modifiedAt: java.time.Instant?, kind: MediaKind, capturedAt: java.time.Instant?, location: GeoLocation?, durationMs: Double?, bitRate: Double?, image: ImageInfo?, video: VideoTrackInfo?, audio: AudioTrackInfo?, tags: MediaTags): MediaInfo {
+      return MediaInfo(uri, name, mimeType, byteCount, modifiedAt, kind, capturedAt, location, durationMs, bitRate, image, video, audio, tags)
     }
   }
 }

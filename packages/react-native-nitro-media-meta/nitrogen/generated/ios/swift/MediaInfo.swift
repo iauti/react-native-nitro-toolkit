@@ -18,7 +18,7 @@ public extension MediaInfo {
   /**
    * Create a new instance of `MediaInfo`.
    */
-  init(uri: String, name: String?, mimeType: String?, byteSize: Double?, modifiedAt: Date?, kind: MediaKind, capturedAt: Date?, location: GeoLocation?, durationMs: Double?, bitRate: Double?, image: ImageInfo?, video: VideoTrackInfo?, audio: AudioTrackInfo?, tags: MediaTags) {
+  init(uri: String, name: String?, mimeType: String?, byteCount: Double?, modifiedAt: Date?, kind: MediaKind, capturedAt: Date?, location: GeoLocation?, durationMs: Double?, bitRate: Double?, image: ImageInfo?, video: VideoTrackInfo?, audio: AudioTrackInfo?, tags: MediaTags) {
     self.init(std.string(uri), { () -> bridge.std__optional_std__string_ in
       if let __unwrappedValue = name {
         return bridge.create_std__optional_std__string_(std.string(__unwrappedValue))
@@ -32,7 +32,7 @@ public extension MediaInfo {
         return .init()
       }
     }(), { () -> bridge.std__optional_double_ in
-      if let __unwrappedValue = byteSize {
+      if let __unwrappedValue = byteCount {
         return bridge.create_std__optional_double_(__unwrappedValue)
       } else {
         return .init()
@@ -118,10 +118,10 @@ public extension MediaInfo {
   }
   
   @inline(__always)
-  var byteSize: Double? {
+  var byteCount: Double? {
     return { () -> Double? in
-      if bridge.has_value_std__optional_double_(self.__byteSize) {
-        let __unwrapped = bridge.get_std__optional_double_(self.__byteSize)
+      if bridge.has_value_std__optional_double_(self.__byteCount) {
+        let __unwrapped = bridge.get_std__optional_double_(self.__byteCount)
         return __unwrapped
       } else {
         return nil

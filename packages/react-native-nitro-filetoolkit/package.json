@@ -36,6 +36,7 @@
     "nitro.json",
     "*.podspec",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -43,7 +44,6 @@
     "clean": "rm -rf android/build node_modules/**/android/build lib",
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
     "lint-ci": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --max-warnings 0",
-    "release": "release-it",
     "test": "tsc -p tests/tsconfig.json --noEmit",
     "typescript": "node scripts/build-typescript.mjs",
     "specs": "tsc --noEmit false && nitrogen --logLevel=\"debug\"",
@@ -57,21 +57,20 @@
     "filesystem",
     "file-system",
     "file-io",
-    "download",
-    "upload",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iauti/react-native-nitro-filetoolkit.git"
+    "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
+    "directory": "packages/react-native-nitro-filetoolkit"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/iauti/react-native-nitro-filetoolkit/issues"
+    "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-filetoolkit#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-filetoolkit#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'react-native-harness';
 import { Platform } from 'react-native';
-import { FileToolkit } from 'react-native-nitro-filetoolkit';
+import { FileToolkit, getFileToolkitErrorCode } from 'react-native-nitro-filetoolkit';
 
 const files = FileToolkit.getFileSystem();
 const testRoot = files.location('temporary', 'file-toolkit-harness');
@@ -26,6 +26,14 @@ describe('FileToolkit filesystem', () => {
     expect(() => files.location('documents', '../outside.txt')).toThrow(
       '[file-toolkit/invalid-location]',
     );
+    let thrown: unknown;
+    try {
+      files.location('documents', '../outside.txt');
+    } catch (error) {
+      thrown = error;
+    }
+    expect(getFileToolkitErrorCode(thrown)).toBe('invalid-location');
+    expect(getFileToolkitErrorCode(new Error('[file-toolkit/other] x'))).toBeUndefined();
     expect(() => files.fromUri('https://example.com/a')).toThrow(
       '[file-toolkit/invalid-location]',
     );

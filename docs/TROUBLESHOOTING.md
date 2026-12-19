@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Documentation](README.md) · [Quick start](../README.md) · [API](API.md)
+[Documentation](README.md) · [Quick start](../packages/react-native-nitro-filetoolkit/README.md) · [API](API.md)
 
 ## The native module cannot be found
 
@@ -88,8 +88,9 @@ raw `bigint` values. Timestamps are `Date` values when present.
 
 ## Files do not appear in the device's Downloads app
 
-The `downloads` root is private app-owned storage. Public Downloads, sharing,
-Photos, and MediaStore need a separate integration. See [alternatives](ALTERNATIVES.md).
+The `downloads` root is private app-owned storage. To copy a file to the public
+Downloads or to Photos, use
+[react-native-nitro-media-saver](../packages/react-native-nitro-media-saver/README.md).
 
 ## A streaming write did not create the destination
 
@@ -109,4 +110,4 @@ filesystem adapter in unit tests; run native behavior checks in the example's
 
 Create a minimal reproduction with the platform, React Native version, Nitro
 Modules version, package version, and complete native error. File an issue at
-[github.com/iauti/react-native-nitro-filetoolkit/issues](https://github.com/iauti/react-native-nitro-filetoolkit/issues).
+[github.com/iauti/react-native-nitro-toolkit/issues](https://github.com/iauti/react-native-nitro-toolkit/issues).

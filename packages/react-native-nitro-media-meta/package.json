@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-media-meta",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Read photo, video and audio metadata in React Native without decoding, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
@@ -37,6 +37,7 @@
     "nitro.json",
     "*.podspec",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -44,7 +45,6 @@
     "clean": "rm -rf android/build node_modules/**/android/build lib",
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
     "lint-ci": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --max-warnings 0",
-    "release": "release-it",
     "test": "tsc -p tests/tsconfig.json --noEmit && bun run test:cpp",
     "test:cpp": "clang++ -std=c++20 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all cpp/IsoBmffReader.cpp cpp/MetadataText.cpp tests/cpp/IsoBmffReaderTest.cpp -o \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" && \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" tests/cpp/fixtures",
     "test:swift": "swiftc -swift-version 5 ios/MetadataDates.swift tests/swift/main.swift -o \"${TMPDIR:-/tmp}/media-meta-dates-test\" && \"${TMPDIR:-/tmp}/media-meta-dates-test\"",
@@ -68,15 +68,15 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iauti/react-native-nitro-filetoolkit.git",
+    "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
     "directory": "packages/react-native-nitro-media-meta"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/iauti/react-native-nitro-filetoolkit/issues"
+    "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-filetoolkit#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-media-meta#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

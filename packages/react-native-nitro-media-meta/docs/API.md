@@ -80,7 +80,7 @@ rejects with:
 | `uri` | `string` | As passed in |
 | `name?` | `string` | File or display name |
 | `mimeType?` | `string` | From the provider or the file extension |
-| `byteSize?` | `number` | Size in bytes |
+| `byteCount?` | `number` | Size in bytes |
 | `modifiedAt?` | `Date` | When the file was last modified |
 | `kind` | `MediaKind` | `'image'`, `'video'`, `'audio'` or `'unknown'`. A video with sound is `'video'` |
 | `capturedAt?` | `Date` | From EXIF or container metadata. Placeholder dates (1904, 1970) are left out |
@@ -157,7 +157,7 @@ write them as `com.apple.quicktime.*` keys). The Android fallback reader has no
 | `kind` | `MediaKind` | |
 | `name?` | `string` | Original file name, such as `IMG_0042.HEIC` |
 | `mimeType?` | `string` | |
-| `byteSize?` | `number` | iOS reads an undocumented Photos field; missing if Apple removes it. For an iCloud-only asset it is the cloud size |
+| `byteCount?` | `number` | iOS reads an undocumented Photos field; missing if Apple removes it. For an iCloud-only asset it is the cloud size |
 | `displayWidth?`, `displayHeight?` | `number` | Orientation already applied. Missing for Android photo picker URIs below API 34 |
 | `durationMs?` | `number` | Videos |
 | `capturedAt?` | `Date` | |

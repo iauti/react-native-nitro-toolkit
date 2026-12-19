@@ -1,140 +1,97 @@
-# React Native Nitro File Toolkit
+# React Native Nitro Toolkit
 
-[![CI](https://github.com/iauti/react-native-nitro-filetoolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/iauti/react-native-nitro-filetoolkit/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/react-native-nitro-filetoolkit.svg)](https://www.npmjs.com/package/react-native-nitro-filetoolkit)
+[![CI](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Native filesystem APIs for React Native on **iOS and Android**, built with
-[Nitro Modules](https://nitro.margelo.com/). Read and write text, process binary
-files in chunks, import picker results, and manage app-owned storage with
-explicit overwrite and failure policies.
+Native packages for working with files and media in React Native on **iOS and
+Android**, built with [Nitro Modules](https://nitro.margelo.com/). Each package
+installs on its own, so an app links only the native code that it uses.
 
-This IAUTI Labs project is a successor to `rn-file-toolkit` with a new API.
-It is not a drop-in replacement.
+## Packages
 
-## Is this the right library?
+| Package | Use it to | npm |
+| --- | --- | --- |
+| [react-native-nitro-filetoolkit](packages/react-native-nitro-filetoolkit/README.md) | Read, write, stream, hash, copy and import local files, with explicit overwrite and failure policies | [![npm](https://img.shields.io/npm/v/react-native-nitro-filetoolkit.svg)](https://www.npmjs.com/package/react-native-nitro-filetoolkit) |
+| [react-native-nitro-media-meta](packages/react-native-nitro-media-meta/README.md) | Read the metadata of photos, videos and audio: size, duration, codecs, rotation, capture date and location | [![npm](https://img.shields.io/npm/v/react-native-nitro-media-meta.svg)](https://www.npmjs.com/package/react-native-nitro-media-meta) |
+| [react-native-nitro-zip](packages/react-native-nitro-zip/README.md) | Create and extract ZIP archives | [![npm](https://img.shields.io/npm/v/react-native-nitro-zip.svg)](https://www.npmjs.com/package/react-native-nitro-zip) |
+| [react-native-nitro-share](packages/react-native-nitro-share/README.md) | Share files with the system share sheet, and open them in another app | [![npm](https://img.shields.io/npm/v/react-native-nitro-share.svg)](https://www.npmjs.com/package/react-native-nitro-share) |
+| [react-native-nitro-media-saver](packages/react-native-nitro-media-saver/README.md) | Save files to Photos and MediaStore | [![npm](https://img.shields.io/npm/v/react-native-nitro-media-saver.svg)](https://www.npmjs.com/package/react-native-nitro-media-saver) |
+| [react-native-nitro-cookie-store](packages/react-native-nitro-cookie-store/README.md) | Read and clear the HTTP cookies of the app | [![npm](https://img.shields.io/npm/v/react-native-nitro-cookie-store.svg)](https://www.npmjs.com/package/react-native-nitro-cookie-store) |
 
-Use it for local files when you want typed locations, bounded text reads,
-`ArrayBuffer` streaming, staged writers, metadata, hashing, and directory
-operations. Byte counts and offsets use `bigint`.
-
-Downloads/uploads, ZIP archives, sharing, Photos/MediaStore integration, and
-React hooks are **not implemented**. Expo Go and web are not supported.
-See [alternatives](docs/ALTERNATIVES.md) if you need those features today.
-There are no published comparative benchmarks for the file APIs.
-
-To read media metadata (duration, size, codecs, capture date and location,
-Photos and MediaStore rows), use the sibling package
-[react-native-nitro-media-meta](packages/react-native-nitro-media-meta/README.md).
-Its [documentation](packages/react-native-nitro-media-meta/docs/README.md)
-compares it with Expo modules, with measured times.
-
-## Install
-
-You need React Native with the New Architecture and
-`react-native-nitro-modules >=0.37.1 <0.38.0`. The repository example uses React
-Native **0.86.3**, Expo **57.0.20**, and Nitro Modules **0.37.1**; this is an
-integration baseline, not a claim that every other version is supported.
-
-### Bare React Native
-
-Run from your app directory:
-
-```bash
-npm install react-native-nitro-filetoolkit react-native-nitro-modules@0.37.1
-cd ios
-pod install
-cd ..
-```
-
-Skip the pod commands on Android. Rebuild and launch your native app using
-its usual iOS or Android build command. A Metro reload cannot install native code.
-
-### Expo
-
-Use a native development build:
-
-```bash
-npx expo install react-native-nitro-filetoolkit react-native-nitro-modules@0.37.1
-npx expo run:ios
-# Or, for Android:
-npx expo run:android
-```
-
-The Expo run command generates native projects if they are absent. If your app
-manages native projects manually, update those projects using your existing
-workflow. Rebuild after installing or changing native dependencies.
-
-## Write and read your first file
-
-Put this function in a native screen or utility file and call it from a button
-handler, for example `onPress={() => void saveAndReadNote().catch(console.error)}`.
+### Files
 
 ```ts
 import { FileToolkit } from 'react-native-nitro-filetoolkit'
 
-export async function saveAndReadNote(): Promise<string> {
-  const files = FileToolkit.getFileSystem()
-  const note = files.location('documents', 'notes/hello.txt')
+const files = FileToolkit.getFileSystem()
+const note = files.location('documents', 'notes/hello.txt')
 
-  await files.writeText({
-    destination: note,
-    text: 'Hello from Nitro',
-    encoding: 'utf-8',
-    mode: 'replace',
-    atomicity: 'required',
-    createParentDirectories: true,
-  })
-
-  const text = await files.readText({
-    source: note,
-    encoding: 'utf-8',
-    maxByteCount: 1_048_576n,
-  })
-  console.log(text) // Hello from Nitro
-  return text
-}
+await files.writeText({
+  destination: note,
+  text: 'Hello from Nitro',
+  encoding: 'utf-8',
+  mode: 'replace',
+  atomicity: 'required',
+  createParentDirectories: true,
+})
 ```
 
-This creates `notes/hello.txt` in your app's documents storage. Running it again
-replaces the file. `location()` builds a reference; the write creates the file
-and missing parent folders. `maxByteCount` limits the encoded file size to 1 MiB.
-The `n` suffix is required because this API uses `bigint`, not `number`.
+[Install and first steps](packages/react-native-nitro-filetoolkit/README.md#install) ·
+[Recipes](docs/RECIPES.md) ·
+[API](docs/API.md) ·
+[Alternatives](docs/ALTERNATIVES.md) ·
+[All guides](docs/README.md)
 
-`atomicity: 'required'` rejects if atomic installation is unavailable.
-`'preferred'` permits a non-atomic fallback that can remove the old destination
-before the new file is installed. See [write policies](docs/CONCEPTS.md#write-policies).
+### Media metadata
 
-## Choose the next step
+```ts
+import { MediaMeta } from 'react-native-nitro-media-meta'
 
-| I want to… | Read |
+const info = await MediaMeta.inspect('file:///path/to/clip.mov')
+info.durationMs // 12480
+info.video // { width: 1920, height: 1080, rotationDegrees: 90, codec: 'hevc', … }
+```
+
+It reads the file header and does not decode the media.
+
+[Quick start](packages/react-native-nitro-media-meta/README.md) ·
+[Recipes](packages/react-native-nitro-media-meta/docs/RECIPES.md) ·
+[API](packages/react-native-nitro-media-meta/docs/API.md) ·
+[Performance](packages/react-native-nitro-media-meta/docs/PERFORMANCE.md) ·
+[All guides](packages/react-native-nitro-media-meta/docs/README.md)
+
+### ZIP, sharing, Photos and cookies
+
+```ts
+import { Cookies } from 'react-native-nitro-cookie-store'
+import { MediaSaver } from 'react-native-nitro-media-saver'
+import { FileSharing } from 'react-native-nitro-share'
+import { ZipArchive } from 'react-native-nitro-zip'
+
+await ZipArchive.create({ source: folder, destination: archive, collision: 'fail' })
+await FileSharing.shareFiles({ uris: [archive] })
+await MediaSaver.saveFile({ uri: video, collection: 'videos' })
+await Cookies.clearAllCookies()
+```
+
+## Requirements
+
+- React Native with the New Architecture. Expo apps need a development build;
+  Expo Go and web are not supported.
+- `react-native-nitro-modules >=0.37.1 <0.38.0`.
+- The repository is tested with React Native **0.86.3**, Expo **57.0.20** and
+  Nitro Modules **0.37.1**. Other versions can work, but are not tested here.
+
+Rebuild the native app after you install a package. A Metro reload cannot add
+native code.
+
+## Repository
+
+| Path | Contents |
 | --- | --- |
-| Choose a storage folder and understand URIs | [Locations and policies](docs/CONCEPTS.md) |
-| Save JSON, import a picked document, or stream binary data | [Recipes](docs/RECIPES.md) |
-| Find every method, option, and return type | [API reference](docs/API.md) |
-| Compare with Expo FileSystem and other packages | [Alternatives](docs/ALTERNATIVES.md) |
-| Replace an existing filesystem library | [Migration guide](docs/MIGRATION.md) |
-| Fix setup or runtime errors | [Troubleshooting](docs/TROUBLESHOOTING.md) |
-| Try the native playground | [Example application](apps/example/README.md) |
-
-## What to know before using real data
-
-- Managed roots are app-owned. `downloads` is an app folder, not the device's
-  public Downloads directory.
-- Use `location()` and `root()` for app files; `fromUri()` accepts absolute
-  local `file://` URIs and does not grant filesystem permission.
-- Picker/share results are read-only sources. Use `sourceFromUri()` followed
-  by `importFile()` to obtain a local file. Android also accepts `content://` sources.
-- Close readers and writers in `finally`. A writer stages data until `commit()`;
-  use `abort()` after a failed write or commit.
-- `stat()` returns `undefined` for a missing entry. Optional metadata, including
-  byte counts, must be checked before use.
-
-## Contributing
-
-See [Contributing](CONTRIBUTING.md) for setup and checks,
-[Releasing](docs/RELEASING.md) for publication, and [Security](SECURITY.md)
-for private vulnerability reports. Start the workspace playground with:
+| `packages/` | The packages |
+| `docs/` | Guides for the file toolkit, and the [release process](docs/RELEASING.md) |
+| [`apps/example`](apps/example/README.md) | Expo app with a filesystem playground, native tests and benchmarks |
 
 ```bash
 bun install --frozen-lockfile
@@ -143,8 +100,19 @@ bun run --cwd apps/example ios
 # Or: bun run --cwd apps/example android
 ```
 
-Future work includes durable transfers, archives, sharing and media integration,
-cookie stores, and React task hooks. These are roadmap items, not exported APIs.
+A change to a package ships with a changeset (`bun run changeset`). The packages
+share one version and are published to npm with trusted publishing; see
+[Releasing](docs/RELEASING.md).
+
+Missing compared with `rn-file-toolkit`, the library that this project started
+from: downloads and uploads. See the
+[full list](docs/MIGRATION.md#what-rn-file-toolkit-has-that-this-toolkit-does-not).
+
+Read [Contributing](CONTRIBUTING.md) before you open a pull request. Report
+security problems as described in [Security](SECURITY.md), not in a public issue.
+
+This repository was named `react-native-nitro-filetoolkit` before it held more
+than one package. The npm package of that name did not change.
 
 ## License
 

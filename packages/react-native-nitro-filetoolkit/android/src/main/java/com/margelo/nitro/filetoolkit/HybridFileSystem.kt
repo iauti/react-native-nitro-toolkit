@@ -5,9 +5,6 @@ import com.margelo.nitro.core.Promise
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.ByteBuffer
-import java.nio.charset.Charset
-import java.nio.charset.CodingErrorAction
 
 internal class HybridFileSystem : HybridFileSystemSpec() {
   private val resolver = FileLocationResolver()
@@ -90,7 +87,7 @@ internal class HybridFileSystem : HybridFileSystemSpec() {
         }
         output.write(buffer, 0, count)
       }
-      decodeText(output.toByteArray(), options.encoding)
+      TextCoder.decode(output.toByteArray(), options.encoding)
     }
   }
 
@@ -103,7 +100,7 @@ internal class HybridFileSystem : HybridFileSystemSpec() {
     } else {
       resolver.file(options.destination)
     }
-    val bytes = options.text.toByteArray(charset(options.encoding))
+    val bytes = TextCoder.encode(options.text, options.encoding)
     FileOperations.ensureParent(destination, options.createParentDirectories)
     when (options.mode) {
       WriteMode.APPEND -> FileOutputStream(destination, true).use { output ->
@@ -278,22 +275,5 @@ internal class HybridFileSystem : HybridFileSystemSpec() {
       throw FileToolkitException.invalidOperation("invalid list cursor")
     }
     return offset
-  }
-
-  private fun charset(encoding: TextEncoding): Charset = when (encoding) {
-    TextEncoding.UTF_8 -> Charsets.UTF_8
-    TextEncoding.UTF_16LE -> Charsets.UTF_16LE
-    TextEncoding.UTF_16BE -> Charsets.UTF_16BE
-  }
-
-  private fun decodeText(bytes: ByteArray, encoding: TextEncoding): String = try {
-    charset(encoding)
-      .newDecoder()
-      .onMalformedInput(CodingErrorAction.REPORT)
-      .onUnmappableCharacter(CodingErrorAction.REPORT)
-      .decode(ByteBuffer.wrap(bytes))
-      .toString()
-  } catch (error: Exception) {
-    throw FileToolkitException.invalidOperation("file is not valid text", error)
   }
 }

@@ -1,6 +1,12 @@
-# Documentation
+# File toolkit documentation
 
-Start with the [installation and first file example](../README.md#install).
+These guides are for
+[react-native-nitro-filetoolkit](../packages/react-native-nitro-filetoolkit/README.md).
+For media metadata, read the
+[media-meta documentation](../packages/react-native-nitro-media-meta/docs/README.md).
+
+Start with the
+[installation and first file example](../packages/react-native-nitro-filetoolkit/README.md#install).
 These guides describe the current exported API; planned features are not available.
 
 | Guide | What you will learn |

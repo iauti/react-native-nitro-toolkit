@@ -39,7 +39,7 @@ final class HybridMediaInspector: HybridMediaInspectorSpec {
         uri: uri,
         name: file.name,
         mimeType: file.contentType?.preferredMIMEType,
-        byteSize: file.byteSize,
+        byteCount: file.byteCount,
         modifiedAt: file.modifiedAt,
         kind: details.kind,
         capturedAt: details.capturedAt,

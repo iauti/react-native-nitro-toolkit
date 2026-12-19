@@ -20,7 +20,7 @@ const info = await MediaMeta.inspect(uri) // file:// URI, path, or content:// (A
 | --- | --- | --- |
 | `duration` (seconds) | `durationMs` | Milliseconds |
 | `width`, `height` | `video.width`, `video.height` | Encoded size. Apply `video.rotationDegrees` for display |
-| `size` | `byteSize` | |
+| `size` | `byteCount` | |
 | `extension` | `name`, `mimeType` | No separate extension field |
 | – | `video.codec`, `frameRate`, `bitRate`, `audio`, `capturedAt`, `location`, `tags` | New |
 
@@ -28,7 +28,7 @@ const info = await MediaMeta.inspect(uri) // file:// URI, path, or content:// (A
 | --- | --- | --- |
 | `ImageWidth`, `ImageHeight` | `image.width`, `image.height` | Stored size |
 | `Orientation` (EXIF 1–8) | `image.rotationDegrees`, `image.isMirrored` | Decoded into degrees and a mirror flag |
-| `size` | `byteSize` | |
+| `size` | `byteCount` | |
 | `exif` (string map) | `capturedAt`, `location`, `tags.make/model/software` | Typed fields; the raw EXIF map is not returned |
 
 A file without a video track: `getVideoMetaData` fails or returns zeros;
@@ -57,7 +57,7 @@ const info = await MediaMeta.inspectLibraryAsset(asset.id) // iOS `ph://…` and
 | `getInfo().uri` | – | Not returned. On iOS, `getInfo` gets a photo's URI by preparing the full image, and downloads it first when it is in iCloud |
 | `getLocation()` | `location` | iOS only; on Android use `inspect` |
 | `getExif()` | `inspect(uri)` | Typed fields from the file instead of a raw map |
-| – | `byteSize`, `mimeType` | New |
+| – | `byteCount`, `mimeType` | New |
 
 Keep `expo-media-library` for what this package does not do: permissions,
 queries, albums, saving and deleting.

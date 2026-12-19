@@ -32,6 +32,7 @@ namespace margelo::nitro::filetoolkit {
     UTF_8      SWIFT_NAME(utf8) = 0,
     UTF_16LE      SWIFT_NAME(utf16le) = 1,
     UTF_16BE      SWIFT_NAME(utf16be) = 2,
+    BASE64      SWIFT_NAME(base64) = 3,
   } CLOSED_ENUM;
 
 } // namespace margelo::nitro::filetoolkit
@@ -47,6 +48,7 @@ namespace margelo::nitro {
         case hashString("utf-8"): return margelo::nitro::filetoolkit::TextEncoding::UTF_8;
         case hashString("utf-16le"): return margelo::nitro::filetoolkit::TextEncoding::UTF_16LE;
         case hashString("utf-16be"): return margelo::nitro::filetoolkit::TextEncoding::UTF_16BE;
+        case hashString("base64"): return margelo::nitro::filetoolkit::TextEncoding::BASE64;
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert \"" + unionValue + "\" to enum TextEncoding - invalid value!");
       }
@@ -56,6 +58,7 @@ namespace margelo::nitro {
         case margelo::nitro::filetoolkit::TextEncoding::UTF_8: return JSIConverter<std::string>::toJSI(runtime, "utf-8");
         case margelo::nitro::filetoolkit::TextEncoding::UTF_16LE: return JSIConverter<std::string>::toJSI(runtime, "utf-16le");
         case margelo::nitro::filetoolkit::TextEncoding::UTF_16BE: return JSIConverter<std::string>::toJSI(runtime, "utf-16be");
+        case margelo::nitro::filetoolkit::TextEncoding::BASE64: return JSIConverter<std::string>::toJSI(runtime, "base64");
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert TextEncoding to JS - invalid value: "
                                     + std::to_string(static_cast<int>(arg)) + "!");
@@ -70,6 +73,7 @@ namespace margelo::nitro {
         case hashString("utf-8"):
         case hashString("utf-16le"):
         case hashString("utf-16be"):
+        case hashString("base64"):
           return true;
         default:
           return false;

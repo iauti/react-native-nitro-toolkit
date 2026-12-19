@@ -1,4 +1,5 @@
 # Changelog
 
-Release notes are generated from Conventional Commits when a version is
-published. There has not yet been a tagged release.
+Each package has its own `CHANGELOG.md`. The
+[GitHub releases](https://github.com/iauti/react-native-nitro-toolkit/releases)
+list all versions.

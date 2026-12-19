@@ -23,6 +23,8 @@ public extension TextEncoding {
         self = .utf16le
       case "utf-16be":
         self = .utf16be
+      case "base64":
+        self = .base64
       default:
         return nil
     }
@@ -39,6 +41,8 @@ public extension TextEncoding {
         return "utf-16le"
       case .utf16be:
         return "utf-16be"
+      case .base64:
+        return "base64"
     }
   }
 }

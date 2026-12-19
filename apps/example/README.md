@@ -1,4 +1,4 @@
-# Nitro File Toolkit example app
+# Nitro Toolkit example app
 
 [Documentation](../../docs/README.md) · [Contributing](../../CONTRIBUTING.md)
 

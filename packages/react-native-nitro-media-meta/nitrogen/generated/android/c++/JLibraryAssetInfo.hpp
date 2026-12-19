@@ -46,8 +46,8 @@ namespace margelo::nitro::mediameta {
       jni::local_ref<jni::JString> name = this->getFieldValue(fieldName);
       static const auto fieldMimeType = clazz->getField<jni::JString>("mimeType");
       jni::local_ref<jni::JString> mimeType = this->getFieldValue(fieldMimeType);
-      static const auto fieldByteSize = clazz->getField<jni::JDouble>("byteSize");
-      jni::local_ref<jni::JDouble> byteSize = this->getFieldValue(fieldByteSize);
+      static const auto fieldByteCount = clazz->getField<jni::JDouble>("byteCount");
+      jni::local_ref<jni::JDouble> byteCount = this->getFieldValue(fieldByteCount);
       static const auto fieldDisplayWidth = clazz->getField<jni::JDouble>("displayWidth");
       jni::local_ref<jni::JDouble> displayWidth = this->getFieldValue(fieldDisplayWidth);
       static const auto fieldDisplayHeight = clazz->getField<jni::JDouble>("displayHeight");
@@ -67,7 +67,7 @@ namespace margelo::nitro::mediameta {
         kind->toCpp(),
         name != nullptr ? std::make_optional(name->toStdString()) : std::nullopt,
         mimeType != nullptr ? std::make_optional(mimeType->toStdString()) : std::nullopt,
-        byteSize != nullptr ? std::make_optional(byteSize->value()) : std::nullopt,
+        byteCount != nullptr ? std::make_optional(byteCount->value()) : std::nullopt,
         displayWidth != nullptr ? std::make_optional(displayWidth->value()) : std::nullopt,
         displayHeight != nullptr ? std::make_optional(displayHeight->value()) : std::nullopt,
         durationMs != nullptr ? std::make_optional(durationMs->value()) : std::nullopt,
@@ -93,7 +93,7 @@ namespace margelo::nitro::mediameta {
         JMediaKind::fromCpp(value.kind),
         value.name.has_value() ? jni::make_jstring(value.name.value()) : nullptr,
         value.mimeType.has_value() ? jni::make_jstring(value.mimeType.value()) : nullptr,
-        value.byteSize.has_value() ? jni::JDouble::valueOf(value.byteSize.value()) : nullptr,
+        value.byteCount.has_value() ? jni::JDouble::valueOf(value.byteCount.value()) : nullptr,
         value.displayWidth.has_value() ? jni::JDouble::valueOf(value.displayWidth.value()) : nullptr,
         value.displayHeight.has_value() ? jni::JDouble::valueOf(value.displayHeight.value()) : nullptr,
         value.durationMs.has_value() ? jni::JDouble::valueOf(value.durationMs.value()) : nullptr,

@@ -3,10 +3,12 @@
 Read photo, video and audio metadata in React Native without decoding the
 media. Built on [Nitro Modules](https://nitro.margelo.com).
 
-The package is not on npm yet. Until its first release, use it from this
-repository as a workspace package, next to `react-native-nitro-modules`.
+```bash
+npm install react-native-nitro-media-meta react-native-nitro-modules@0.37.1
+```
 
-Native code is included, so rebuild the app after installing. Android needs
+Native code is included, so rebuild the app after installing (`pod install` on
+iOS; `npx expo run:ios` or `run:android` in Expo). Expo Go cannot load it. Android needs
 API 24 or higher. The package uses `java.time` for dates: below API 26, turn on
 [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring)
 in the app.
@@ -91,14 +93,14 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
   so the cost does not grow with the file size. It falls back to the
   platform reader for anything it does not fully understand (fragmented MP4,
   HEIC/AVIF, damaged headers, provider pipes on Android). The platform readers
-  return fewer fields; see [Which reader runs](docs/API.md#which-reader-runs).
+  return fewer fields; see [Which reader runs](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/API.md#which-reader-runs).
 - **Threads:** both platforms read at most 4 files at the same time, so
   `Promise.all` over a gallery does not start one thread per file. Library
   rows have their own queue. On Android, `content://` files from other apps
   have a third one, so a slow provider does not block local files.
 - **Placeholder dates:** containers without a creation time store 1904 or
   1970; both platforms report those as `capturedAt: undefined`.
-- **iOS `byteSize` for library assets** comes from an undocumented
+- **iOS `byteCount` for library assets** comes from an undocumented
   `PHAssetResource` field. It is guarded and resolves `undefined` if Apple
   removes it.
 - **Not in v1:** thumbnails/artwork, HDR transfer function, iCloud download of
@@ -106,12 +108,30 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
   provider after 60 seconds, but a platform reader can still block on a broken
   file; wrap calls in your own timeout when the source is untrusted.
 
+## Errors
+
+Every rejection message holds a code in brackets, such as
+`[media-meta/not-found]`. Read it with `getMediaMetaErrorCode`:
+
+```ts
+import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta'
+
+const info = await MediaMeta.inspect(uri).catch((error) => {
+  if (getMediaMetaErrorCode(error) === 'not-found') return undefined
+  throw error
+})
+```
+
+The codes are `invalid-uri`, `not-found`, `permission`, `unreadable`,
+`timeout` and `unavailable`. The [API reference](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/API.md#errors)
+tells when each one occurs.
+
 ## Further reading
 
-The [documentation](docs/README.md) has the API reference, recipes,
+The [documentation](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/README.md) has the API reference, recipes,
 measured times against Expo and other packages, migration guides and
 troubleshooting.
-[docs/PLATFORM-METADATA.md](docs/PLATFORM-METADATA.md) tells what iOS and
+[docs/PLATFORM-METADATA.md](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/PLATFORM-METADATA.md) tells what iOS and
 Android return for files, Photos/MediaStore rows and picker results, which
 permission each field needs, and what each read costs.
 

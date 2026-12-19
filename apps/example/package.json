@@ -19,9 +19,13 @@
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
     "react-native-compressor": "1.16.0",
+    "react-native-nitro-cookie-store": "workspace:*",
     "react-native-nitro-filetoolkit": "workspace:*",
     "react-native-nitro-media-meta": "workspace:*",
+    "react-native-nitro-media-saver": "workspace:*",
     "react-native-nitro-modules": "0.37.1",
+    "react-native-nitro-share": "workspace:*",
+    "react-native-nitro-zip": "workspace:*",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-web": "~0.21.0"
