@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/media-meta",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read photo, video and audio metadata in React Native without decoding, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",

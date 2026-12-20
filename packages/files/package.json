@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/files",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fast, type-safe native filesystem APIs for React Native powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
