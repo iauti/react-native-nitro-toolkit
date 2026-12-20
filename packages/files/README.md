@@ -1,7 +1,7 @@
-# react-native-nitro-filetoolkit
+# @nitro-toolkit/files
 
 [![CI](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/react-native-nitro-filetoolkit.svg)](https://www.npmjs.com/package/react-native-nitro-filetoolkit)
+[![npm](https://img.shields.io/npm/v/@nitro-toolkit/files.svg)](https://www.npmjs.com/package/@nitro-toolkit/files)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/LICENSE)
 
 Native filesystem APIs for React Native on **iOS and Android**, built with
@@ -26,7 +26,7 @@ There are no published comparative benchmarks for the file APIs.
 
 To read media metadata (duration, size, codecs, capture date and location), use
 the sibling package
-[react-native-nitro-media-meta](https://github.com/iauti/react-native-nitro-toolkit/tree/HEAD/packages/react-native-nitro-media-meta#readme).
+[@nitro-toolkit/media-meta](https://github.com/iauti/react-native-nitro-toolkit/tree/HEAD/packages/media-meta#readme).
 
 ## Install
 
@@ -40,7 +40,7 @@ integration baseline, not a claim that every other version is supported.
 Run from your app directory:
 
 ```bash
-npm install react-native-nitro-filetoolkit react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/files react-native-nitro-modules@0.37.1
 cd ios
 pod install
 cd ..
@@ -54,7 +54,7 @@ its usual iOS or Android build command. A Metro reload cannot install native cod
 Use a native development build:
 
 ```bash
-npx expo install react-native-nitro-filetoolkit react-native-nitro-modules@0.37.1
+npx expo install @nitro-toolkit/files react-native-nitro-modules@0.37.1
 npx expo run:ios
 # Or, for Android:
 npx expo run:android
@@ -70,7 +70,7 @@ Put this function in a native screen or utility file and call it from a button
 handler, for example `onPress={() => void saveAndReadNote().catch(console.error)}`.
 
 ```ts
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 export async function saveAndReadNote(): Promise<string> {
   const files = FileToolkit.getFileSystem()

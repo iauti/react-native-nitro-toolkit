@@ -11,17 +11,17 @@ installs on its own, so an app links only the native code that it uses.
 
 | Package | Use it to | npm |
 | --- | --- | --- |
-| [react-native-nitro-filetoolkit](packages/react-native-nitro-filetoolkit/README.md) | Read, write, stream, hash, copy and import local files, with explicit overwrite and failure policies | [![npm](https://img.shields.io/npm/v/react-native-nitro-filetoolkit.svg)](https://www.npmjs.com/package/react-native-nitro-filetoolkit) |
-| [react-native-nitro-media-meta](packages/react-native-nitro-media-meta/README.md) | Read the metadata of photos, videos and audio: size, duration, codecs, rotation, capture date and location | [![npm](https://img.shields.io/npm/v/react-native-nitro-media-meta.svg)](https://www.npmjs.com/package/react-native-nitro-media-meta) |
-| [react-native-nitro-zip](packages/react-native-nitro-zip/README.md) | Create and extract ZIP archives | [![npm](https://img.shields.io/npm/v/react-native-nitro-zip.svg)](https://www.npmjs.com/package/react-native-nitro-zip) |
-| [react-native-nitro-share](packages/react-native-nitro-share/README.md) | Share files with the system share sheet, and open them in another app | [![npm](https://img.shields.io/npm/v/react-native-nitro-share.svg)](https://www.npmjs.com/package/react-native-nitro-share) |
-| [react-native-nitro-media-saver](packages/react-native-nitro-media-saver/README.md) | Save files to Photos and MediaStore | [![npm](https://img.shields.io/npm/v/react-native-nitro-media-saver.svg)](https://www.npmjs.com/package/react-native-nitro-media-saver) |
-| [react-native-nitro-cookie-store](packages/react-native-nitro-cookie-store/README.md) | Read and clear the HTTP cookies of the app | [![npm](https://img.shields.io/npm/v/react-native-nitro-cookie-store.svg)](https://www.npmjs.com/package/react-native-nitro-cookie-store) |
+| [@nitro-toolkit/files](packages/files/README.md) | Read, write, stream, hash, copy and import local files, with explicit overwrite and failure policies | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/files.svg)](https://www.npmjs.com/package/@nitro-toolkit/files) |
+| [@nitro-toolkit/media-meta](packages/media-meta/README.md) | Read the metadata of photos, videos and audio: size, duration, codecs, rotation, capture date and location | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/media-meta.svg)](https://www.npmjs.com/package/@nitro-toolkit/media-meta) |
+| [@nitro-toolkit/compress](packages/compress/README.md) | Create and extract ZIP archives | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/compress.svg)](https://www.npmjs.com/package/@nitro-toolkit/compress) |
+| [@nitro-toolkit/share](packages/share/README.md) | Share files with the system share sheet, and open them in another app | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/share.svg)](https://www.npmjs.com/package/@nitro-toolkit/share) |
+| [@nitro-toolkit/media-saver](packages/media-saver/README.md) | Save files to Photos and MediaStore | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/media-saver.svg)](https://www.npmjs.com/package/@nitro-toolkit/media-saver) |
+| [@nitro-toolkit/cookies](packages/cookies/README.md) | Read and clear the HTTP cookies of the app | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/cookies.svg)](https://www.npmjs.com/package/@nitro-toolkit/cookies) |
 
 ### Files
 
 ```ts
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 const files = FileToolkit.getFileSystem()
 const note = files.location('documents', 'notes/hello.txt')
@@ -36,7 +36,7 @@ await files.writeText({
 })
 ```
 
-[Install and first steps](packages/react-native-nitro-filetoolkit/README.md#install) ·
+[Install and first steps](packages/files/README.md#install) ·
 [Recipes](docs/RECIPES.md) ·
 [API](docs/API.md) ·
 [Alternatives](docs/ALTERNATIVES.md) ·
@@ -45,7 +45,7 @@ await files.writeText({
 ### Media metadata
 
 ```ts
-import { MediaMeta } from 'react-native-nitro-media-meta'
+import { MediaMeta } from '@nitro-toolkit/media-meta'
 
 const info = await MediaMeta.inspect('file:///path/to/clip.mov')
 info.durationMs // 12480
@@ -54,19 +54,19 @@ info.video // { width: 1920, height: 1080, rotationDegrees: 90, codec: 'hevc', �
 
 It reads the file header and does not decode the media.
 
-[Quick start](packages/react-native-nitro-media-meta/README.md) ·
-[Recipes](packages/react-native-nitro-media-meta/docs/RECIPES.md) ·
-[API](packages/react-native-nitro-media-meta/docs/API.md) ·
-[Performance](packages/react-native-nitro-media-meta/docs/PERFORMANCE.md) ·
-[All guides](packages/react-native-nitro-media-meta/docs/README.md)
+[Quick start](packages/media-meta/README.md) ·
+[Recipes](packages/media-meta/docs/RECIPES.md) ·
+[API](packages/media-meta/docs/API.md) ·
+[Performance](packages/media-meta/docs/PERFORMANCE.md) ·
+[All guides](packages/media-meta/docs/README.md)
 
 ### ZIP, sharing, Photos and cookies
 
 ```ts
-import { Cookies } from 'react-native-nitro-cookie-store'
-import { MediaSaver } from 'react-native-nitro-media-saver'
-import { FileSharing } from 'react-native-nitro-share'
-import { ZipArchive } from 'react-native-nitro-zip'
+import { Cookies } from '@nitro-toolkit/cookies'
+import { MediaSaver } from '@nitro-toolkit/media-saver'
+import { FileSharing } from '@nitro-toolkit/share'
+import { ZipArchive } from '@nitro-toolkit/compress'
 
 await ZipArchive.create({ source: folder, destination: archive, collision: 'fail' })
 await FileSharing.shareFiles({ uris: [archive] })
@@ -111,7 +111,7 @@ from: downloads and uploads. See the
 Read [Contributing](CONTRIBUTING.md) before you open a pull request. Report
 security problems as described in [Security](SECURITY.md), not in a public issue.
 
-This repository was named `react-native-nitro-filetoolkit` before it held more
+This repository was named `@nitro-toolkit/files` before it held more
 than one package. The npm package of that name did not change.
 
 ## License

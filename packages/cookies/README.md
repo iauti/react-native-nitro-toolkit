@@ -1,18 +1,18 @@
-# react-native-nitro-cookie-store
+# @nitro-toolkit/cookies
 
 Read and clear the HTTP cookies that `fetch` uses in React Native. Built on
 [Nitro Modules](https://nitro.margelo.com), part of the
 [React Native Nitro Toolkit](https://github.com/iauti/react-native-nitro-toolkit).
 
 ```bash
-npm install react-native-nitro-cookie-store react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/cookies react-native-nitro-modules@0.37.1
 ```
 
 Native code is included, so rebuild the app after installing. Expo apps need a
 development build.
 
 ```ts
-import { Cookies } from 'react-native-nitro-cookie-store'
+import { Cookies } from '@nitro-toolkit/cookies'
 
 const cookies = await Cookies.getCookies('https://example.com/account')
 cookies[0] // { name: 'session', value: '…' }

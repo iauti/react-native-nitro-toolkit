@@ -1,6 +1,6 @@
 /**
- * expo-file-system vs react-native-nitro-filetoolkit, and react-native-compressor
- * getVideoMetaData vs react-native-nitro-media-meta, on the operations of a
+ * expo-file-system vs @nitro-toolkit/files, and react-native-compressor
+ * getVideoMetaData vs @nitro-toolkit/media-meta, on the operations of a
  * media upload: check, copy and delete files, and read a video's header. Writes results to documents/bench-results.json.
  *
  * Run with `bun run bench -- --harnessRunner <ios|android>`.
@@ -13,8 +13,8 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import { getVideoMetaData } from 'react-native-compressor';
 import { afterAll, beforeAll, describe, expect, it } from 'react-native-harness';
-import { FileToolkit } from 'react-native-nitro-filetoolkit';
-import { MediaMeta } from 'react-native-nitro-media-meta';
+import { FileToolkit } from '@nitro-toolkit/files';
+import { MediaMeta } from '@nitro-toolkit/media-meta';
 
 import { clipMp4Base64 } from '../fixtures/media-fixtures';
 import { bench, compare, type BenchResult } from './benchmark';

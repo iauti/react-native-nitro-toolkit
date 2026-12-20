@@ -1,5 +1,5 @@
 /**
- * Expo SDK modules vs react-native-nitro-media-meta, for each metadata read an
+ * Expo SDK modules vs @nitro-toolkit/media-meta, for each metadata read an
  * app does with Expo today:
  * - video file: `expo-video` player until `sourceLoad` vs `MediaMeta.inspect`
  * - image file: `expo-image` `Image.loadAsync` and react-native-compressor `getImageMetaData`
@@ -25,8 +25,8 @@ import { createVideoPlayer, type SourceLoadEventPayload } from 'expo-video';
 import { Platform } from 'react-native';
 import { getImageMetaData } from 'react-native-compressor';
 import { afterAll, beforeAll, describe, expect, it } from 'react-native-harness';
-import { FileToolkit } from 'react-native-nitro-filetoolkit';
-import { MediaMeta } from 'react-native-nitro-media-meta';
+import { FileToolkit } from '@nitro-toolkit/files';
+import { MediaMeta } from '@nitro-toolkit/media-meta';
 
 import { clipMp4Base64, photoJpegBase64 } from '../fixtures/media-fixtures';
 import { compare, type BenchResult } from './benchmark';

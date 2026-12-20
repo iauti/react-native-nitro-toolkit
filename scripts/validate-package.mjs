@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 const repositoryRoot = resolve(import.meta.dirname, '..')
 const packages = [
   {
-    directory: 'packages/react-native-nitro-filetoolkit',
+    directory: 'packages/files',
     required: [
       'NitroFileToolkit.podspec',
       'ios/HybridFileSystem.swift',
@@ -16,7 +16,7 @@ const packages = [
     ],
   },
   {
-    directory: 'packages/react-native-nitro-media-meta',
+    directory: 'packages/media-meta',
     required: [
       'NitroMediaMeta.podspec',
       'cpp/IsoBmffReader.cpp',
@@ -28,7 +28,7 @@ const packages = [
     ],
   },
   {
-    directory: 'packages/react-native-nitro-zip',
+    directory: 'packages/compress',
     required: [
       'NitroZip.podspec',
       'cpp/HybridZipArchiver.hpp',
@@ -39,7 +39,7 @@ const packages = [
     ],
   },
   {
-    directory: 'packages/react-native-nitro-share',
+    directory: 'packages/share',
     required: [
       'NitroShare.podspec',
       'ios/HybridFileSharer.swift',
@@ -49,7 +49,7 @@ const packages = [
     ],
   },
   {
-    directory: 'packages/react-native-nitro-media-saver',
+    directory: 'packages/media-saver',
     required: [
       'NitroMediaSaver.podspec',
       'ios/HybridMediaLibraryWriter.swift',
@@ -58,7 +58,7 @@ const packages = [
     ],
   },
   {
-    directory: 'packages/react-native-nitro-cookie-store',
+    directory: 'packages/cookies',
     required: [
       'NitroCookieStore.podspec',
       'ios/HybridCookieStore.swift',

@@ -1,7 +1,7 @@
 {
-  "name": "react-native-nitro-zip",
+  "name": "@nitro-toolkit/media-saver",
   "version": "0.1.0",
-  "description": "Create and extract ZIP archives in React Native with one shared C++ implementation, powered by Nitro Modules",
+  "description": "Save files to Photos and MediaStore in React Native, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
   "module": "./lib/index.js",
@@ -44,7 +44,7 @@
     "clean": "rm -rf android/build node_modules/**/android/build lib",
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
     "lint-ci": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --max-warnings 0",
-    "test": "tsc -p tests/tsconfig.json --noEmit && node --test tests/zip.test.mjs",
+    "test": "tsc -p tests/tsconfig.json --noEmit",
     "typescript": "node scripts/build-typescript.mjs",
     "specs": "tsc --noEmit false && nitrogen --logLevel=\"debug\"",
     "prepack": "bun run specs && bun run test && bun run lint-ci && bun run typescript"
@@ -54,23 +54,24 @@
     "react-native-library",
     "nitro-modules",
     "nitro",
-    "zip",
-    "unzip",
-    "archive",
+    "photos",
+    "gallery",
+    "mediastore",
+    "camera-roll",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
-    "directory": "packages/react-native-nitro-zip"
+    "directory": "packages/media-saver"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-zip#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/media-saver#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

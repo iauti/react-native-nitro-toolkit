@@ -1,4 +1,4 @@
-import { FileToolkit } from 'react-native-nitro-filetoolkit';
+import { FileToolkit } from '@nitro-toolkit/files';
 
 export type FileSystemExampleId =
   | 'text'

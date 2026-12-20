@@ -49,7 +49,7 @@ body:
       label: Versions and environment
       description: Include exact versions and whether the New Architecture is enabled.
       placeholder: |
-        react-native-nitro-filetoolkit:
+        @nitro-toolkit/files:
         react-native-nitro-modules:
         react-native:
         expo (if applicable):

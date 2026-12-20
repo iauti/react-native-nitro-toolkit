@@ -12,7 +12,7 @@ import {
   FileToolkit,
   type FileLocation,
   type FileSourceScheme,
-} from 'react-native-nitro-filetoolkit';
+} from '@nitro-toolkit/files';
 
 const files = FileToolkit.getFileSystem();
 

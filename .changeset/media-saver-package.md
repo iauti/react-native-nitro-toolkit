@@ -1,5 +1,5 @@
 ---
-'react-native-nitro-media-saver': minor
+'@nitro-toolkit/media-saver': minor
 ---
 
 Save files to Photos and MediaStore.

@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, existsSync, rmSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { buildTypescript } from '../packages/react-native-nitro-filetoolkit/scripts/build-typescript.mjs'
+import { buildTypescript } from '../packages/files/scripts/build-typescript.mjs'
 
 test('build removes obsolete output and restores output despite an incremental cache', () => {
   const fixture = mkdtempSync(join(tmpdir(), 'filetoolkit-build-'))
