@@ -1,13 +1,14 @@
 /**
- * Where a photo or video was captured, in WGS 84 degrees.
+ * Where a photo or video was captured, in WGS 84 coordinates.
  *
- * @see `MediaInfo.location`
+ * @see {@linkcode MediaInfo.location}
+ * @see {@linkcode LibraryAssetInfo.location}
  */
 export interface GeoLocation {
-  /** Degrees north of the equator; negative is south. */
+  /** Latitude in degrees, from -90 to 90. Positive is north of the equator. */
   readonly latitude: number
-  /** Degrees east of Greenwich; negative is west. */
+  /** Longitude in degrees, from -180 to 180. Positive is east of Greenwich. */
   readonly longitude: number
-  /** Metres above sea level, when recorded. */
+  /** Altitude in meters above sea level; negative is below. Missing when not recorded. */
   readonly altitude?: number
 }

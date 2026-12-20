@@ -1,22 +1,48 @@
 import type { FileLocation } from './FileLocation'
 import type { UInt64 } from 'react-native-nitro-modules'
 
-/** What a filesystem entry is. A symbolic link is not followed. */
+/**
+ * The type of a filesystem entry. Metadata calls do not follow a symbolic
+ * link: a link reports `'symbolic-link'`, not the kind of its target.
+ */
 export type FileKind = 'file' | 'directory' | 'symbolic-link'
 
-/** Metadata of one filesystem entry. */
+/**
+ * Metadata of one filesystem entry. `stat` and `list` return it, and so does
+ * every call that creates or changes an entry.
+ */
 export interface FileInfo {
+  /** The type of the entry. */
   readonly kind: FileKind
-  /** The entry's location. Its `origin` is `'uri'`, also for a managed input. */
+  /**
+   * The location of the entry. Its `origin` is always `'uri'`, also when the
+   * input was a managed location.
+   */
   readonly location: FileLocation
-  /** The last path component. */
+  /** The last path component, for example `'report.pdf'`. */
   readonly name: string
-  /** File size in bytes. Missing for directories and symbolic links. */
+  /**
+   * The file size in bytes, as a `bigint`. Present only when `kind` is
+   * `'file'`. It is not a directory size.
+   */
   readonly byteCount?: UInt64
-  /** Where a symbolic link points. */
+  /**
+   * The location that a symbolic link points to. Present only when `kind` is
+   * `'symbolic-link'`. The target can be missing.
+   */
   readonly symbolicLinkTarget?: FileLocation
-  /** Creation time, when the platform records it. */
+  /**
+   * The creation time.
+   *
+   * @remarks
+   * iOS: present when the file system records it. Android: always missing.
+   */
   readonly createdAt?: Date
-  /** Last modification time. */
+  /**
+   * The last modification time.
+   *
+   * @remarks
+   * Android: whole-second precision, and missing below API 26.
+   */
   readonly modifiedAt?: Date
 }

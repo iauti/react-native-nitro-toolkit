@@ -3,19 +3,26 @@ import type { AudioCodec } from './AudioCodec'
 /**
  * The first audio track of a media file.
  *
- * @see `MediaInfo.audio`
+ * @see {@linkcode MediaInfo.audio}
  */
 export interface AudioTrackInfo {
-  /** Samples per second (Hz), such as 44100. */
+  /** Sample rate in hertz (samples per second), such as 44100 or 48000. */
   readonly sampleRate?: number
-  /** Number of channels, such as 2 for stereo. */
+  /** Number of audio channels, such as 1 for mono or 2 for stereo. */
   readonly channelCount?: number
+  /**
+   * The compression format. `'other'` when the format is not listed in
+   * {@linkcode AudioCodec}.
+   */
   readonly codec: AudioCodec
   /**
-   * The four-character codec code. It is the sample-entry code (`mp4a`) on both
-   * platforms when the shared MP4/MOV reader reads the file. For other files,
-   * and fragmented MP4, it is a Core Audio code on iOS (`.mp3`, `aac `) and
-   * missing on Android.
+   * The raw four-character codec code, such as `mp4a` or `sowt`.
+   *
+   * @remarks
+   * For MP4, MOV, M4A and 3GP files that the shared C++ reader reads, it is
+   * the sample-entry code on both platforms. For other files and fragmented
+   * MP4: iOS gives the Core Audio format code (`.mp3`, `aac `); Android
+   * leaves it out.
    */
   readonly codecTag?: string
 }

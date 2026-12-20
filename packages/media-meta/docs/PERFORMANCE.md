@@ -60,7 +60,7 @@ calls wait for a free thread.
 All times are medians in milliseconds, measured from JavaScript. Each run waits
 for the Promise. A row has 30 runs, and a "new copy" row has 10. The readers of
 one file alternate: each does half of its runs in the first round and half in a
-second round in reverse order, so that warm-up does not favour one of them.
+second round in reverse order, so that warm-up does not favor one of them.
 
 These numbers come from a simulator and an emulator on a shared development Mac.
 The same row changed by up to 3× between runs, and all readers moved together.

@@ -23,8 +23,9 @@ native React Native app (not on web, not in Jest without a mock).
 | `inspectLibraryAsset(id: string)` | `Promise<LibraryAssetInfo \| undefined>` | The media library's database row | No file I/O |
 
 Both methods run on native worker threads. The JS thread does not wait.
-Many calls at once are safe: both platforms read at most 4 files at the same
-time, and the other calls wait. See [Threads](PERFORMANCE.md#threads).
+Many calls at once are safe: iOS reads at most 4 files at the same time;
+Android reads at most 4 local files and 4 files served by other apps at the
+same time. The other calls wait. See [Threads](PERFORMANCE.md#threads).
 
 ### `inspect(uri)`
 
@@ -47,7 +48,7 @@ It rejects with:
 | `invalid-uri` | The URI is not one of the forms above |
 | `not-found` | Nothing exists at the URI |
 | `permission` | The app may not read the URI |
-| `unreadable` | The file exists but cannot be opened, is not a regular file, or its audio/video header cannot be parsed |
+| `unreadable` | The file exists but cannot be opened (not a regular file, attributes unreadable, or an Android provider returns no file), or its type says audio or video but no reader can parse its header |
 | `timeout` | Android only: a content provider did not open the file in 60 seconds |
 | `unavailable` | Android only: called before React Native's application context exists |
 
@@ -80,12 +81,12 @@ rejects with:
 | `uri` | `string` | As passed in |
 | `name?` | `string` | File or display name |
 | `mimeType?` | `string` | From the provider or the file extension |
-| `byteCount?` | `number` | Size in bytes |
+| `byteCount?` | `number` | Size in bytes. Missing when a `content://` provider reports no size |
 | `modifiedAt?` | `Date` | When the file was last modified |
 | `kind` | `MediaKind` | `'image'`, `'video'`, `'audio'` or `'unknown'`. A video with sound is `'video'` |
 | `capturedAt?` | `Date` | From EXIF or container metadata. Placeholder dates (1904, 1970) are left out |
 | `location?` | `GeoLocation` | From EXIF GPS or the QuickTime ISO 6709 tag. See [Android location](TROUBLESHOOTING.md#location-is-missing) |
-| `durationMs?` | `number` | Audio and video |
+| `durationMs?` | `number` | Milliseconds. Audio and video |
 | `bitRate?` | `number` | Bits per second. C++ reader: sum of each track's sample bytes over its duration. Fallback: the tracks' estimated rates on iOS, the container's value on Android |
 | `image?` | `ImageInfo` | When `kind` is `'image'` |
 | `video?` | `VideoTrackInfo` | First video track |
@@ -109,8 +110,8 @@ the field itself, such as `if (info.video)`.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `width`, `height` | `number` | Stored size, before rotation |
-| `rotationDegrees` | `number` | 0, 90, 180 or 270, clockwise, from the EXIF orientation |
+| `width`, `height` | `number` | Pixels. Stored size, before rotation |
+| `rotationDegrees` | `number` | Degrees clockwise: 0, 90, 180 or 270, from the EXIF orientation. 0 without an orientation tag |
 | `isMirrored` | `boolean` | Horizontal mirror; it applies before the rotation |
 
 Display size: swap `width` and `height` when `rotationDegrees` is 90 or 270.
@@ -119,9 +120,9 @@ Display size: swap `width` and `height` when `rotationDegrees` is 90 or 270.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `width`, `height` | `number` | Encoded size, before rotation. A pixel aspect ratio (anamorphic video) is not applied |
-| `rotationDegrees` | `number` | 0, 90, 180 or 270, clockwise, from the track matrix. A mirror is not reported |
-| `frameRate?` | `number` | Average: sample count over track duration |
+| `width`, `height` | `number` | Pixels. Encoded size, before rotation. A pixel aspect ratio (anamorphic video) is not applied |
+| `rotationDegrees` | `number` | Degrees clockwise: 0, 90, 180 or 270, from the track matrix. A mirror is not reported |
+| `frameRate?` | `number` | Frames per second. C++ reader: average, sample count over track duration. Fallback: the nominal rate on iOS; the container's stated rate, or frame count over duration, on Android |
 | `codec` | `VideoCodec` | `'h264'`, `'hevc'`, `'av1'`, `'vp8'`, `'vp9'`, `'prores'`, `'mpeg4'`, `'h263'` or `'other'` |
 | `codecTag?` | `string` | Four-character code. C++ reader: the sample-entry code (`avc1`, `hvc1`) on both platforms. Fallback: the AVFoundation code on iOS, missing on Android |
 
@@ -132,8 +133,8 @@ Dolby Vision tracks map to their base codec: `dvav`/`dva1` → `'h264'`,
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `sampleRate?` | `number` | Samples per second (Hz) |
-| `channelCount?` | `number` | 2 for stereo |
+| `sampleRate?` | `number` | Hertz (samples per second), such as 44100 |
+| `channelCount?` | `number` | Channels: 1 for mono, 2 for stereo |
 | `codec` | `AudioCodec` | `'aac'`, `'mp3'`, `'opus'`, `'vorbis'`, `'flac'`, `'alac'`, `'pcm'`, `'ac3'`, `'eac3'`, `'amr'` or `'other'` |
 | `codecTag?` | `string` | Four-character code. C++ reader: the sample-entry code (`mp4a`, `sowt`) on both platforms. Fallback: the Core Audio code on iOS, missing on Android |
 
@@ -147,7 +148,8 @@ write them as `com.apple.quicktime.*` keys). The Android fallback reader has no
 
 ### `GeoLocation`
 
-`latitude` and `longitude` in WGS 84 degrees, `altitude?` in metres.
+`latitude` (positive is north) and `longitude` (positive is east) in WGS 84
+degrees, `altitude?` in meters above sea level.
 
 ## `LibraryAssetInfo`
 
@@ -157,13 +159,13 @@ write them as `com.apple.quicktime.*` keys). The Android fallback reader has no
 | `kind` | `MediaKind` | |
 | `name?` | `string` | Original file name, such as `IMG_0042.HEIC` |
 | `mimeType?` | `string` | |
-| `byteCount?` | `number` | iOS reads an undocumented Photos field; missing if Apple removes it. For an iCloud-only asset it is the cloud size |
-| `displayWidth?`, `displayHeight?` | `number` | Orientation already applied. Missing for Android photo picker URIs below API 34 |
-| `durationMs?` | `number` | Videos |
-| `capturedAt?` | `Date` | |
-| `modifiedAt?` | `Date` | When the library last changed the asset |
+| `byteCount?` | `number` | Size in bytes. iOS reads an undocumented Photos field; missing if Apple removes it. For an iCloud-only asset it is the cloud size |
+| `displayWidth?`, `displayHeight?` | `number` | Pixels, orientation already applied. Missing for Android photo picker URIs below API 34, and when MediaStore has no size |
+| `durationMs?` | `number` | Milliseconds. Videos and audio |
+| `capturedAt?` | `Date` | iOS: the asset's creation date. Android: MediaStore `DATE_TAKEN` |
+| `modifiedAt?` | `Date` | iOS: when Photos last changed the asset. Android: the file's modification time that MediaStore records |
 | `location?` | `GeoLocation` | iOS only. Android removed it from MediaStore; use `inspect` on the same URI |
-| `isFavorite?` | `boolean` | Missing for Android photo picker URIs |
+| `isFavorite?` | `boolean` | Missing for Android photo picker URIs and below Android 11 (API 30) |
 
 On iOS, an asset edited in Photos describes the edited version, except `name`:
 it stays the name of the original file.
