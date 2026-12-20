@@ -8,8 +8,8 @@ The package exports one runtime object, `MediaMeta`, one helper,
 [type files](../src/types). Fields marked `?` can be missing.
 
 ```ts
-import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta'
-import type { LibraryAssetInfo, MediaInfo } from 'react-native-nitro-media-meta'
+import { getMediaMetaErrorCode, MediaMeta } from '@nitro-toolkit/media-meta'
+import type { LibraryAssetInfo, MediaInfo } from '@nitro-toolkit/media-meta'
 ```
 
 `MediaMeta` is created when the module is imported. Import it only in a

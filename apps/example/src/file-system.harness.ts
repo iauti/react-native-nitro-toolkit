@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'react-native-harness';
 import { Platform } from 'react-native';
-import { FileToolkit, getFileToolkitErrorCode } from 'react-native-nitro-filetoolkit';
+import { FileToolkit, getFileToolkitErrorCode } from '@nitro-toolkit/files';
 
 const files = FileToolkit.getFileSystem();
 const testRoot = files.location('temporary', 'file-toolkit-harness');

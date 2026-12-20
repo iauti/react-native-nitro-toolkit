@@ -1,7 +1,7 @@
 {
-  "name": "react-native-nitro-filetoolkit",
+  "name": "@nitro-toolkit/share",
   "version": "0.1.0",
-  "description": "Fast, type-safe native filesystem APIs for React Native powered by Nitro Modules",
+  "description": "Share files with the system share sheet and open them in React Native, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
   "module": "./lib/index.js",
@@ -54,23 +54,24 @@
     "react-native-library",
     "nitro-modules",
     "nitro",
-    "filesystem",
-    "file-system",
-    "file-io",
+    "share",
+    "share-sheet",
+    "open-file",
+    "file-viewer",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
-    "directory": "packages/react-native-nitro-filetoolkit"
+    "directory": "packages/share"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-filetoolkit#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/share#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

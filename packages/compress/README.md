@@ -1,4 +1,4 @@
-# react-native-nitro-zip
+# @nitro-toolkit/compress
 
 Create and extract ZIP archives in React Native. Both platforms use the same
 C++ code and the zlib of the system. Built on
@@ -6,14 +6,14 @@ C++ code and the zlib of the system. Built on
 [React Native Nitro Toolkit](https://github.com/iauti/react-native-nitro-toolkit).
 
 ```bash
-npm install react-native-nitro-zip react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/compress react-native-nitro-modules@0.37.1
 ```
 
 Native code is included, so rebuild the app after installing. Expo apps need a
 development build.
 
 ```ts
-import { ZipArchive } from 'react-native-nitro-zip'
+import { ZipArchive } from '@nitro-toolkit/compress'
 
 const zip = await ZipArchive.create({
   source: 'file:///…/documents/reports',
@@ -33,7 +33,7 @@ const { uris } = await ZipArchive.extract({
 
 Paths are `file://` URIs or absolute paths. Import a `content://` file first, for
 example with `importFile()` of
-[react-native-nitro-filetoolkit](https://www.npmjs.com/package/react-native-nitro-filetoolkit).
+[@nitro-toolkit/files](https://www.npmjs.com/package/@nitro-toolkit/files).
 
 ## Create
 

@@ -20,6 +20,9 @@ tests. Run them on both platforms before you merge a native change.
 
 ## Set up npm once
 
+The packages are in the `@nitro-toolkit` npm org. Create the org on npm first,
+and be an owner of it.
+
 The owner of the npm packages runs this in a terminal, from a clean checkout of
 `main`:
 

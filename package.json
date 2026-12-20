@@ -8,17 +8,17 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "bun run --cwd packages/react-native-nitro-filetoolkit typescript && bun run --cwd packages/react-native-nitro-media-meta typescript && bun run --cwd packages/react-native-nitro-zip typescript && bun run --cwd packages/react-native-nitro-share typescript && bun run --cwd packages/react-native-nitro-media-saver typescript && bun run --cwd packages/react-native-nitro-cookie-store typescript",
+    "build": "bun run --cwd packages/files typescript && bun run --cwd packages/media-meta typescript && bun run --cwd packages/compress typescript && bun run --cwd packages/share typescript && bun run --cwd packages/media-saver typescript && bun run --cwd packages/cookies typescript",
     "check:ci": "bun run check:generated && bun run test && bun run test:community && bun run test:release && bun run typecheck && bun run lint && bun run build && bun run --cwd apps/example verify:structure && bun run --cwd apps/example typecheck && bun run package:check",
     "check:generated": "bun run specs && git diff --exit-code -- 'packages/*/nitrogen'",
-    "lint": "bun run --cwd packages/react-native-nitro-filetoolkit lint-ci && bun run --cwd packages/react-native-nitro-media-meta lint-ci && bun run --cwd packages/react-native-nitro-zip lint-ci && bun run --cwd packages/react-native-nitro-share lint-ci && bun run --cwd packages/react-native-nitro-media-saver lint-ci && bun run --cwd packages/react-native-nitro-cookie-store lint-ci && bun run --cwd apps/example lint",
+    "lint": "bun run --cwd packages/files lint-ci && bun run --cwd packages/media-meta lint-ci && bun run --cwd packages/compress lint-ci && bun run --cwd packages/share lint-ci && bun run --cwd packages/media-saver lint-ci && bun run --cwd packages/cookies lint-ci && bun run --cwd apps/example lint",
     "package:check": "bun run build && node scripts/validate-package.mjs",
     "release": "changeset publish",
-    "specs": "bun run --cwd packages/react-native-nitro-filetoolkit specs && bun run --cwd packages/react-native-nitro-media-meta specs && bun run --cwd packages/react-native-nitro-zip specs && bun run --cwd packages/react-native-nitro-share specs && bun run --cwd packages/react-native-nitro-media-saver specs && bun run --cwd packages/react-native-nitro-cookie-store specs",
-    "test": "bun run --cwd packages/react-native-nitro-filetoolkit test && bun run --cwd packages/react-native-nitro-media-meta test && bun run --cwd packages/react-native-nitro-zip test && bun run --cwd packages/react-native-nitro-share test && bun run --cwd packages/react-native-nitro-media-saver test && bun run --cwd packages/react-native-nitro-cookie-store test",
+    "specs": "bun run --cwd packages/files specs && bun run --cwd packages/media-meta specs && bun run --cwd packages/compress specs && bun run --cwd packages/share specs && bun run --cwd packages/media-saver specs && bun run --cwd packages/cookies specs",
+    "test": "bun run --cwd packages/files test && bun run --cwd packages/media-meta test && bun run --cwd packages/compress test && bun run --cwd packages/share test && bun run --cwd packages/media-saver test && bun run --cwd packages/cookies test",
     "test:community": "node --test tests/community-files.test.mjs",
     "test:release": "node --test tests/typescript-build.test.mjs",
-    "typecheck": "bun run --cwd packages/react-native-nitro-filetoolkit typecheck && bun run --cwd packages/react-native-nitro-media-meta typecheck && bun run --cwd packages/react-native-nitro-zip typecheck && bun run --cwd packages/react-native-nitro-share typecheck && bun run --cwd packages/react-native-nitro-media-saver typecheck && bun run --cwd packages/react-native-nitro-cookie-store typecheck",
+    "typecheck": "bun run --cwd packages/files typecheck && bun run --cwd packages/media-meta typecheck && bun run --cwd packages/compress typecheck && bun run --cwd packages/share typecheck && bun run --cwd packages/media-saver typecheck && bun run --cwd packages/cookies typecheck",
     "changeset": "changeset",
     "version": "changeset version && bun install --lockfile-only"
   },

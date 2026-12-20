@@ -1,7 +1,7 @@
 {
-  "name": "react-native-nitro-media-saver",
+  "name": "@nitro-toolkit/cookies",
   "version": "0.1.0",
-  "description": "Save files to Photos and MediaStore in React Native, powered by Nitro Modules",
+  "description": "Read and clear the HTTP cookies of a React Native app, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
   "module": "./lib/index.js",
@@ -54,24 +54,23 @@
     "react-native-library",
     "nitro-modules",
     "nitro",
-    "photos",
-    "gallery",
-    "mediastore",
-    "camera-roll",
+    "cookies",
+    "cookie",
+    "http",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
-    "directory": "packages/react-native-nitro-media-saver"
+    "directory": "packages/cookies"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-media-saver#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/cookies#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

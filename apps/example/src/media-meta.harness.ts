@@ -1,8 +1,8 @@
 import { Asset, getPermissionsAsync } from 'expo-media-library';
 import { Platform } from 'react-native';
 import { afterAll, beforeAll, describe, expect, it } from 'react-native-harness';
-import { FileToolkit } from 'react-native-nitro-filetoolkit';
-import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta';
+import { FileToolkit } from '@nitro-toolkit/files';
+import { getMediaMetaErrorCode, MediaMeta } from '@nitro-toolkit/media-meta';
 
 import { clipMp4Base64, hugeExifOffsetJpegBase64, photoJpegBase64 } from './fixtures/media-fixtures';
 

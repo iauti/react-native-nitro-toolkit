@@ -1,18 +1,18 @@
-# react-native-nitro-share
+# @nitro-toolkit/share
 
 Share files with the system share sheet, and open them, in React Native. Built on
 [Nitro Modules](https://nitro.margelo.com), part of the
 [React Native Nitro Toolkit](https://github.com/iauti/react-native-nitro-toolkit).
 
 ```bash
-npm install react-native-nitro-share react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/share react-native-nitro-modules@0.37.1
 ```
 
 Native code is included, so rebuild the app after installing. Expo apps need a
 development build.
 
 ```ts
-import { FileSharing, getShareErrorCode } from 'react-native-nitro-share'
+import { FileSharing, getShareErrorCode } from '@nitro-toolkit/share'
 
 const outcome = await FileSharing.shareFiles({
   uris: ['file:///…/report.pdf'],

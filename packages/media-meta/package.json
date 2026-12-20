@@ -1,7 +1,7 @@
 {
-  "name": "react-native-nitro-share",
+  "name": "@nitro-toolkit/media-meta",
   "version": "0.1.0",
-  "description": "Share files with the system share sheet and open them in React Native, powered by Nitro Modules",
+  "description": "Read photo, video and audio metadata in React Native without decoding, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
   "module": "./lib/index.js",
@@ -33,6 +33,7 @@
     "ios/**/*.mm",
     "ios/**/*.cpp",
     "ios/**/*.swift",
+    "ios/PrivacyInfo.xcprivacy",
     "nitro.json",
     "*.podspec",
     "README.md",
@@ -44,7 +45,9 @@
     "clean": "rm -rf android/build node_modules/**/android/build lib",
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
     "lint-ci": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --max-warnings 0",
-    "test": "tsc -p tests/tsconfig.json --noEmit",
+    "test": "tsc -p tests/tsconfig.json --noEmit && bun run test:cpp",
+    "test:cpp": "clang++ -std=c++20 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all cpp/IsoBmffReader.cpp cpp/MetadataText.cpp tests/cpp/IsoBmffReaderTest.cpp -o \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" && \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" tests/cpp/fixtures",
+    "test:swift": "swiftc -swift-version 5 ios/MetadataDates.swift tests/swift/main.swift -o \"${TMPDIR:-/tmp}/media-meta-dates-test\" && \"${TMPDIR:-/tmp}/media-meta-dates-test\"",
     "typescript": "node scripts/build-typescript.mjs",
     "specs": "tsc --noEmit false && nitrogen --logLevel=\"debug\"",
     "prepack": "bun run specs && bun run test && bun run lint-ci && bun run typescript"
@@ -54,24 +57,26 @@
     "react-native-library",
     "nitro-modules",
     "nitro",
-    "share",
-    "share-sheet",
-    "open-file",
-    "file-viewer",
+    "media",
+    "metadata",
+    "exif",
+    "video",
+    "photos",
+    "mediastore",
     "ios",
     "android"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iauti/react-native-nitro-toolkit.git",
-    "directory": "packages/react-native-nitro-share"
+    "directory": "packages/media-meta"
   },
   "author": "IAUTI Labs",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/iauti/react-native-nitro-toolkit/issues"
   },
-  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/react-native-nitro-share#readme",
+  "homepage": "https://github.com/iauti/react-native-nitro-toolkit/tree/main/packages/media-meta#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

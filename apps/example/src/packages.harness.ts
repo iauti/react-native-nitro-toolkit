@@ -1,11 +1,11 @@
 import { getPermissionsAsync } from 'expo-media-library';
 import { Platform } from 'react-native';
 import { afterAll, beforeAll, describe, expect, it } from 'react-native-harness';
-import { FileToolkit, type FileLocation } from 'react-native-nitro-filetoolkit';
-import { MediaMeta } from 'react-native-nitro-media-meta';
-import { MediaSaver } from 'react-native-nitro-media-saver';
-import { FileSharing } from 'react-native-nitro-share';
-import { ZipArchive } from 'react-native-nitro-zip';
+import { FileToolkit, type FileLocation } from '@nitro-toolkit/files';
+import { MediaMeta } from '@nitro-toolkit/media-meta';
+import { MediaSaver } from '@nitro-toolkit/media-saver';
+import { FileSharing } from '@nitro-toolkit/share';
+import { ZipArchive } from '@nitro-toolkit/compress';
 
 import { clipMp4Base64, photoJpegBase64 } from './fixtures/media-fixtures';
 

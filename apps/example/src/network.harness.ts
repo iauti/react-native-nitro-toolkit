@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import { beforeAll, describe, expect, it } from 'react-native-harness';
-import { Cookies } from 'react-native-nitro-cookie-store';
-import { fetchBase64 } from 'react-native-nitro-filetoolkit';
+import { Cookies } from '@nitro-toolkit/cookies';
+import { fetchBase64 } from '@nitro-toolkit/files';
 
 // Needs scripts/test-server.mjs.
 const server = 'http://localhost:8099';

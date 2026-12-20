@@ -1,15 +1,15 @@
 # Filesystem API reference
 
-[Documentation](README.md) · [Quick start](../packages/react-native-nitro-filetoolkit/README.md) · [Recipes](RECIPES.md)
+[Documentation](README.md) · [Quick start](../packages/files/README.md) · [Recipes](RECIPES.md)
 
 The runtime export is `FileToolkit`. Call `FileToolkit.getFileSystem(): FileSystem`
 to obtain the cached native filesystem. The factory is created when the module
 is imported; the filesystem is created lazily on first use. Import it only in
 a native React Native environment.
 
-Public types are exported from `react-native-nitro-filetoolkit`. The authoritative
-contracts are the [Nitro specs](../packages/react-native-nitro-filetoolkit/src/specs/FileSystem.nitro.ts)
-and [option types](../packages/react-native-nitro-filetoolkit/src/types/FileOptions.ts).
+Public types are exported from `@nitro-toolkit/files`. The authoritative
+contracts are the [Nitro specs](../packages/files/src/specs/FileSystem.nitro.ts)
+and [option types](../packages/files/src/types/FileOptions.ts).
 Fields are required unless marked `?`. `UInt64` is represented by `bigint` below.
 Promise-returning operations run filesystem work on native worker queues;
 constructors and `close()` are synchronous and can throw.
@@ -219,7 +219,7 @@ Missing entries are special results for `stat()` and `inspectSource()`; other
 operations can fail when their input disappears.
 
 ```ts
-import { FileToolkit, getFileToolkitErrorCode } from 'react-native-nitro-filetoolkit'
+import { FileToolkit, getFileToolkitErrorCode } from '@nitro-toolkit/files'
 
 export async function readOptionalNote(): Promise<string | undefined> {
   try {

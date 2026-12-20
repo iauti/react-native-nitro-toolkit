@@ -1,10 +1,10 @@
-# react-native-nitro-media-meta
+# @nitro-toolkit/media-meta
 
 Read photo, video and audio metadata in React Native without decoding the
 media. Built on [Nitro Modules](https://nitro.margelo.com).
 
 ```bash
-npm install react-native-nitro-media-meta react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/media-meta react-native-nitro-modules@0.37.1
 ```
 
 Native code is included, so rebuild the app after installing (`pod install` on
@@ -21,7 +21,7 @@ in the app.
 | `MediaMeta.inspectLibraryAsset(id)` | the media library's database row | no file I/O | library permission (iOS Photos, Android `READ_MEDIA_*`); Android photo picker URIs need none |
 
 ```ts
-import { MediaMeta } from 'react-native-nitro-media-meta'
+import { MediaMeta } from '@nitro-toolkit/media-meta'
 
 const info = await MediaMeta.inspect('file:///…/clip.mov')
 info.kind // 'video'
@@ -55,7 +55,7 @@ Errors reject the promise with a coded message. Read the code with
 `getMediaMetaErrorCode`:
 
 ```ts
-import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta'
+import { getMediaMetaErrorCode, MediaMeta } from '@nitro-toolkit/media-meta'
 
 const info = await MediaMeta.inspect(uri).catch((error) => {
   if (getMediaMetaErrorCode(error) === 'not-found') return undefined
@@ -93,7 +93,7 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
   so the cost does not grow with the file size. It falls back to the
   platform reader for anything it does not fully understand (fragmented MP4,
   HEIC/AVIF, damaged headers, provider pipes on Android). The platform readers
-  return fewer fields; see [Which reader runs](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/API.md#which-reader-runs).
+  return fewer fields; see [Which reader runs](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/media-meta/docs/API.md#which-reader-runs).
 - **Threads:** both platforms read at most 4 files at the same time, so
   `Promise.all` over a gallery does not start one thread per file. Library
   rows have their own queue. On Android, `content://` files from other apps
@@ -114,7 +114,7 @@ Every rejection message holds a code in brackets, such as
 `[media-meta/not-found]`. Read it with `getMediaMetaErrorCode`:
 
 ```ts
-import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta'
+import { getMediaMetaErrorCode, MediaMeta } from '@nitro-toolkit/media-meta'
 
 const info = await MediaMeta.inspect(uri).catch((error) => {
   if (getMediaMetaErrorCode(error) === 'not-found') return undefined
@@ -123,15 +123,15 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
 ```
 
 The codes are `invalid-uri`, `not-found`, `permission`, `unreadable`,
-`timeout` and `unavailable`. The [API reference](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/API.md#errors)
+`timeout` and `unavailable`. The [API reference](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/media-meta/docs/API.md#errors)
 tells when each one occurs.
 
 ## Further reading
 
-The [documentation](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/README.md) has the API reference, recipes,
+The [documentation](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/media-meta/docs/README.md) has the API reference, recipes,
 measured times against Expo and other packages, migration guides and
 troubleshooting.
-[docs/PLATFORM-METADATA.md](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/react-native-nitro-media-meta/docs/PLATFORM-METADATA.md) tells what iOS and
+[docs/PLATFORM-METADATA.md](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/media-meta/docs/PLATFORM-METADATA.md) tells what iOS and
 Android return for files, Photos/MediaStore rows and picker results, which
 permission each field needs, and what each read costs.
 

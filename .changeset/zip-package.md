@@ -1,5 +1,5 @@
 ---
-'react-native-nitro-zip': minor
+'@nitro-toolkit/compress': minor
 ---
 
 Create and extract ZIP archives.

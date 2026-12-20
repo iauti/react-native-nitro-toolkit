@@ -71,7 +71,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Test the Swift parsers
-        run: bun run --cwd packages/react-native-nitro-media-meta test:swift
+        run: bun run --cwd packages/media-meta test:swift
 
       - name: Generate iOS project
         working-directory: apps/example
@@ -124,7 +124,7 @@ jobs:
         working-directory: apps/example/android
         run: >-
           ./gradlew --no-daemon
-          :react-native-nitro-media-meta:testReleaseUnitTest
+          :nitro-toolkit_media-meta:testReleaseUnitTest
           :app:assembleRelease
           -Pandroid.enableMinifyInReleaseBuilds=true
           -PreactNativeArchitectures=arm64-v8a

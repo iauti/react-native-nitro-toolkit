@@ -45,18 +45,20 @@ Compared with [rn-file-toolkit](https://github.com/chavan-labs/rn-file-toolkit)
 | `upload` (multipart) and `onUploadProgress` | Missing |
 | `useDownload` hook | Missing |
 | `urlToBase64` | `fetchBase64(url)` |
-| `zip`, `unzip` | `create()` and `extract()` of [react-native-nitro-zip](../packages/react-native-nitro-zip/README.md) |
-| `shareFile`, `openFile` | `shareFiles()` and `openFile()` of [react-native-nitro-share](../packages/react-native-nitro-share/README.md) |
-| `saveToMediaStore` (Photos and MediaStore) | `saveFile()` of [react-native-nitro-media-saver](../packages/react-native-nitro-media-saver/README.md) |
-| `getCookies`, `clearCookies` | `getCookies()` and `clearCookies()` of [react-native-nitro-cookie-store](../packages/react-native-nitro-cookie-store/README.md) |
+| `zip`, `unzip` | `create()` and `extract()` of [@nitro-toolkit/compress](../packages/compress/README.md) |
+| `shareFile`, `openFile` | `shareFiles()` and `openFile()` of [@nitro-toolkit/share](../packages/share/README.md) |
+| `saveToMediaStore` (Photos and MediaStore) | `saveFile()` of [@nitro-toolkit/media-saver](../packages/media-saver/README.md) |
+| `getCookies`, `clearCookies` | `getCookies()` and `clearCookies()` of [@nitro-toolkit/cookies](../packages/cookies/README.md) |
 
 This toolkit adds streaming reads and writes, atomic writes, collision policies,
 paged listing, UTF-16 text, SHA-512, import of picker sources, and, in
-[react-native-nitro-media-meta](../packages/react-native-nitro-media-meta/README.md),
+[@nitro-toolkit/media-meta](../packages/media-meta/README.md),
 media metadata.
 
 ## Existing toolkit consumers
 
+- The package moved from `react-native-nitro-filetoolkit` to `@nitro-toolkit/files`.
+  Replace the dependency and the imports. The API stays the same.
 - `FileLocation` includes `origin: 'managed' | 'uri'`. Replace hand-authored
   objects with `location()`, `root()`, or `fromUri()`.
 - Android `documents` maps directly to `Context.filesDir`. Review where older

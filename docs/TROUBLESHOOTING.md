@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Documentation](README.md) · [Quick start](../packages/react-native-nitro-filetoolkit/README.md) · [API](API.md)
+[Documentation](README.md) · [Quick start](../packages/files/README.md) · [API](API.md)
 
 ## The native module cannot be found
 
@@ -10,7 +10,7 @@ failure when importing the package outside a native runtime.
 1. Confirm both packages are installed:
 
    ```bash
-   npm install react-native-nitro-filetoolkit react-native-nitro-modules@0.37.1
+   npm install @nitro-toolkit/files react-native-nitro-modules@0.37.1
    ```
 
 2. Rebuild the native application after installation. Reloading JavaScript is
@@ -90,7 +90,7 @@ raw `bigint` values. Timestamps are `Date` values when present.
 
 The `downloads` root is private app-owned storage. To copy a file to the public
 Downloads or to Photos, use
-[react-native-nitro-media-saver](../packages/react-native-nitro-media-saver/README.md).
+[@nitro-toolkit/media-saver](../packages/media-saver/README.md).
 
 ## A streaming write did not create the destination
 

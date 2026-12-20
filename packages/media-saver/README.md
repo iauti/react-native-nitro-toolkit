@@ -1,4 +1,4 @@
-# react-native-nitro-media-saver
+# @nitro-toolkit/media-saver
 
 Save photos, videos and other files to Photos on iOS and to MediaStore on
 Android. Built on
@@ -6,14 +6,14 @@ Android. Built on
 [React Native Nitro Toolkit](https://github.com/iauti/react-native-nitro-toolkit).
 
 ```bash
-npm install react-native-nitro-media-saver react-native-nitro-modules@0.37.1
+npm install @nitro-toolkit/media-saver react-native-nitro-modules@0.37.1
 ```
 
 Native code is included, so rebuild the app after installing. Expo apps need a
 development build.
 
 ```ts
-import { MediaSaver } from 'react-native-nitro-media-saver'
+import { MediaSaver } from '@nitro-toolkit/media-saver'
 
 const id = await MediaSaver.saveFile({
   uri: 'file:///…/clip.mp4',
@@ -24,7 +24,7 @@ const id = await MediaSaver.saveFile({
 
 The result is a `PHAsset` local identifier on iOS and a `content://` URI on Android.
 `inspectLibraryAsset(id)` of
-[react-native-nitro-media-meta](https://www.npmjs.com/package/react-native-nitro-media-meta)
+[@nitro-toolkit/media-meta](https://www.npmjs.com/package/@nitro-toolkit/media-meta)
 reads it on iOS, and `inspect(id)` on Android. Both need their own read permission.
 
 | `collection` | iOS | Android |

@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Locations and policies](CONCEPTS.md) · [API](API.md)
 
-Complete setup in the [quick start](../packages/react-native-nitro-filetoolkit/README.md#install) first. Each code block
+Complete setup in the [quick start](../packages/files/README.md#install) first. Each code block
 below is independent and includes its imports. Call exported functions from an
 async handler and catch failures at the UI boundary. These examples require a
 native app; they cannot execute in Node.js, Expo Go, or a web browser.
@@ -13,7 +13,7 @@ This replaces an app-owned settings file. The read is bounded to 64 KiB and
 validates the parsed value before returning it.
 
 ```ts
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 export async function saveAndLoadSettings(): Promise<{ theme: string }> {
   const files = FileToolkit.getFileSystem()
@@ -57,7 +57,7 @@ npx expo install expo-document-picker
 ```ts
 import * as DocumentPicker from 'expo-document-picker'
 import { Platform } from 'react-native'
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 export async function pickAndImport() {
   const result = await DocumentPicker.getDocumentAsync({
@@ -100,7 +100,7 @@ for picker setup and cache-copy behavior, and the repository's
 ## List a directory page by page
 
 ```ts
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 export async function printDocuments(): Promise<void> {
   const files = FileToolkit.getFileSystem()
@@ -136,7 +136,7 @@ import {
   FileToolkit,
   type FileLocation,
   type FileWriter,
-} from 'react-native-nitro-filetoolkit'
+} from '@nitro-toolkit/files'
 
 export async function copyInChunks(
   source: FileLocation,
@@ -186,7 +186,7 @@ This recipe creates its own input, copies it, moves the copy, compares hashes,
 and removes only the two demonstration files. It can be rerun.
 
 ```ts
-import { FileToolkit } from 'react-native-nitro-filetoolkit'
+import { FileToolkit } from '@nitro-toolkit/files'
 
 export async function verifyFileOperations(): Promise<boolean> {
   const files = FileToolkit.getFileSystem()

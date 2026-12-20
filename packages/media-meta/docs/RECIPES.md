@@ -8,7 +8,7 @@ Read the header only, then decide. The call does not decode frames, so it is
 safe on a 4 GB file.
 
 ```ts
-import { MediaMeta } from 'react-native-nitro-media-meta'
+import { MediaMeta } from '@nitro-toolkit/media-meta'
 
 async function needsCompression(uri: string): Promise<boolean> {
   const info = await MediaMeta.inspect(uri)
@@ -67,7 +67,7 @@ To keep going when some files fail, use `Promise.allSettled`.
 ## Handle errors by code
 
 ```ts
-import { getMediaMetaErrorCode, MediaMeta } from 'react-native-nitro-media-meta'
+import { getMediaMetaErrorCode, MediaMeta } from '@nitro-toolkit/media-meta'
 
 try {
   return await MediaMeta.inspect(uri)
@@ -119,7 +119,7 @@ Photo picker URIs never carry a location.
 `MediaMeta` needs the native module. In Jest, mock the package:
 
 ```ts
-jest.mock('react-native-nitro-media-meta', () => ({
+jest.mock('@nitro-toolkit/media-meta', () => ({
   MediaMeta: { inspect: jest.fn(), inspectLibraryAsset: jest.fn() },
   getMediaMetaErrorCode: (error: unknown) =>
     error instanceof Error ? error.message.match(/\[media-meta\/([a-z-]+)\]/)?.[1] : undefined,
