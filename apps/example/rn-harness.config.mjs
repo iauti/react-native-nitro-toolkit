@@ -1,4 +1,5 @@
 import {
+  applePhysicalDevice,
   applePlatform,
   appleSimulator,
 } from '@react-native-harness/platform-apple';
@@ -38,6 +39,19 @@ export default {
               ...process.env.HARNESS_ANDROID_DEVICE.split('/'),
             ),
             bundleId: 'com.margelo.nitrofiletoolkit.example',
+          }),
+        ]
+      : []),
+    // A connected iPhone by its name in Finder / `xcrun devicectl list devices`, e.g.
+    // HARNESS_IOS_DEVICE="iPhone SE". The app must already be installed; Metro on 8081.
+    ...(process.env.HARNESS_IOS_DEVICE
+      ? [
+          applePlatform({
+            name: 'ios-device',
+            device: applePhysicalDevice(process.env.HARNESS_IOS_DEVICE),
+            bundleId:
+              process.env.HARNESS_IOS_BUNDLE_ID ??
+              'com.margelo.nitrofiletoolkit.example',
           }),
         ]
       : []),

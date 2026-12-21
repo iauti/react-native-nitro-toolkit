@@ -77,8 +77,8 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
 | | iOS | Android |
 | --- | --- | --- |
 | Images | ImageIO `CGImageSourceCopyPropertiesAtIndex` (no pixel cache) | `BitmapFactory` bounds + androidx `ExifInterface` |
-| MP4, MOV, M4A, 3GP | Shared C++ `moov` reader (one descriptor, `pread`) | Same C++ reader over JNI |
-| Other audio / video, fragmented MP4 | `AVURLAsset` async key loading | `MediaMetadataRetriever` + `MediaExtractor` track formats |
+| MP4, MOV, M4A, 3GP, fragmented MP4 | Shared C++ `moov` reader (one descriptor, `pread`) | Same C++ reader over JNI |
+| Other audio / video | `AVURLAsset` async key loading | `MediaMetadataRetriever` + `MediaExtractor` track formats |
 | Library rows | `PHAsset` + `PHAssetResource` | `ContentResolver` query on MediaStore / picker URIs |
 
 ## Platform notes
@@ -89,10 +89,11 @@ const info = await MediaMeta.inspect(uri).catch((error) => {
   declare the permission; add it to your manifest if you need it.
 - **Android library rows** have no location (removed from MediaStore in
   Android 10); use `inspect` on the same URI.
-- **Speed:** the C++ reader reads only the box headers and the `moov` box,
-  so the cost does not grow with the file size. It falls back to the
-  platform reader for anything it does not fully understand (fragmented MP4,
-  HEIC/AVIF, damaged headers, provider pipes on Android). The platform readers
+- **Speed:** the C++ reader reads only the box headers and the `moov` box
+  (and each `moof` box of a fragmented MP4), so the cost does not grow with
+  the file size. It falls back to the platform reader for anything it does
+  not fully understand (HEIC/AVIF, damaged headers, provider pipes on
+  Android). A file that ends inside its `moov` box rejects with `unreadable`. The platform readers
   return fewer fields; see [Which reader runs](https://github.com/iauti/react-native-nitro-toolkit/blob/HEAD/packages/media-meta/docs/API.md#which-reader-runs).
 - **Threads:** both platforms read at most 4 files at the same time, so
   `Promise.all` over a gallery does not start one thread per file. Library

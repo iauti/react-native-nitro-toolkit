@@ -14,6 +14,7 @@ internal object AvMetadataReader {
   /** How MediaMetadataRetriever spells a true flag such as `METADATA_KEY_HAS_VIDEO`. */
   private const val RETRIEVER_TRUE = "yes"
   private const val MILLIS_PER_SECOND = 1000
+  private val FLAC_CONTAINER_TYPES = setOf(MediaFormat.MIMETYPE_AUDIO_FLAC, "audio/x-flac")
 
   fun read(source: MediaSource): MediaDetails {
     val retriever = MediaMetadataRetriever()
@@ -34,7 +35,11 @@ internal object AvMetadataReader {
         capturedAt = retriever.nonBlankMetadata(MediaMetadataRetriever.METADATA_KEY_DATE)?.let(MetadataDates::parseRetriever),
         location = retriever.nonBlankMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION)?.let(GeoLocation::fromIso6709),
         video = if (hasVideo) videoInfo(retriever, tracks.video, durationMs) else null,
-        audio = if (hasAudio) audioInfo(tracks.audio) else null,
+        audio = if (hasAudio) {
+          audioInfo(tracks.audio, retriever.nonBlankMetadata(MediaMetadataRetriever.METADATA_KEY_MIMETYPE))
+        } else {
+          null
+        },
         tags = MediaTags(
           title = retriever.nonBlankMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE),
           artist = retriever.nonBlankMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST),
@@ -93,12 +98,20 @@ internal object AvMetadataReader {
     )
   }
 
-  private fun audioInfo(format: MediaFormat?): AudioTrackInfo {
+  /**
+   * The platform's FLAC extractor decodes while it extracts, so the track says `audio/raw`;
+   * the container type ([containerMime]) then tells FLAC from PCM.
+   */
+  private fun audioInfo(format: MediaFormat?, containerMime: String?): AudioTrackInfo {
     val mime = format?.getString(MediaFormat.KEY_MIME)
+    val isFlacFile = containerMime?.lowercase() in FLAC_CONTAINER_TYPES
     return AudioTrackInfo(
       sampleRate = format?.numberOrNull(MediaFormat.KEY_SAMPLE_RATE),
       channelCount = format?.numberOrNull(MediaFormat.KEY_CHANNEL_COUNT),
-      codec = mime?.let(AudioCodec::fromMime) ?: AudioCodec.OTHER,
+      codec = when {
+        mime == MediaFormat.MIMETYPE_AUDIO_RAW && isFlacFile -> AudioCodec.FLAC
+        else -> mime?.let(AudioCodec::fromMime) ?: AudioCodec.OTHER
+      },
       codecTag = null,
     )
   }

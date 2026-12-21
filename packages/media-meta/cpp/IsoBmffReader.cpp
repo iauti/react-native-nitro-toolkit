@@ -3,6 +3,7 @@
 #include "MetadataText.hpp"
 
 #include <algorithm>
+#include <bit>
 #include <cerrno>
 #include <cmath>
 #include <cstring>
@@ -25,14 +26,22 @@ constexpr uint32_t kFtyp = fourcc("ftyp");
 constexpr uint32_t kMoov = fourcc("moov");
 constexpr uint32_t kMvhd = fourcc("mvhd");
 constexpr uint32_t kMvex = fourcc("mvex");
+constexpr uint32_t kTrex = fourcc("trex");
+constexpr uint32_t kMoof = fourcc("moof");
+constexpr uint32_t kTraf = fourcc("traf");
+constexpr uint32_t kTfhd = fourcc("tfhd");
+constexpr uint32_t kTrun = fourcc("trun");
 constexpr uint32_t kTrak = fourcc("trak");
 constexpr uint32_t kTkhd = fourcc("tkhd");
+constexpr uint32_t kEdts = fourcc("edts");
+constexpr uint32_t kElst = fourcc("elst");
 constexpr uint32_t kMdia = fourcc("mdia");
 constexpr uint32_t kMdhd = fourcc("mdhd");
 constexpr uint32_t kHdlr = fourcc("hdlr");
 constexpr uint32_t kMinf = fourcc("minf");
 constexpr uint32_t kStbl = fourcc("stbl");
 constexpr uint32_t kStsd = fourcc("stsd");
+constexpr uint32_t kStts = fourcc("stts");
 constexpr uint32_t kStsz = fourcc("stsz");
 constexpr uint32_t kStz2 = fourcc("stz2");
 constexpr uint32_t kUdta = fourcc("udta");
@@ -78,6 +87,9 @@ constexpr size_t kAudioSampleEntrySize = 20;
 constexpr size_t kAudioSampleEntryV1Extra = 16;
 constexpr size_t kAudioSampleEntryV2Extra = 36;
 constexpr int kMaxTopLevelBoxes = 4096;
+/// ponytail: a fragmented file is a `moof` and an `mdat` per fragment, all scanned; past this the platform reader
+/// runs. 65536 boxes is 9 hours of 1-second fragments.
+constexpr int kMaxFragmentBoxes = 65536;
 /// A `moov` larger than this is not read; the platform reader handles the file.
 constexpr uint64_t kMaxMoovBytes = 32ull << 20;
 /// Limits on a hostile `moov`: each parsed track or key costs far more memory than its box.
@@ -171,6 +183,7 @@ std::optional<double> realDate(std::optional<double> ms) {
 }
 
 struct Track {
+  uint32_t id = 0;
   uint32_t handler = 0;
   uint32_t timescale = 0;
   uint64_t duration = 0;
@@ -187,8 +200,31 @@ struct Track {
   std::optional<uint8_t> objectType;
   uint64_t sampleCount = 0;
   uint64_t sampleBytes = 0;
+  /// Sums of the decode durations in `stts` and `trun`, in `timescale` units, and the samples they cover.
+  uint64_t decodeSamples = 0;
+  uint64_t decodeDuration = 0;
+  /// How long the track is shown, in movie timescale units: the non-empty edits in `elst`, else `tkhd`.
+  uint64_t presentedDuration = 0;
+  /// Sample defaults for fragments, from `trex`.
+  uint32_t fragmentSampleDuration = 0;
+  uint32_t fragmentSampleSize = 0;
 
   double seconds() const { return timescale > 0 ? double(duration) / timescale : 0; }
+
+  /// Samples over the time they are shown, which ffprobe reports as the stream duration. The decode
+  /// durations (`stts`, `trun`) stand in when there is no edit, or when the edit differs from them by more
+  /// than two frames: it then shows only part of the samples, as in a trimmed export. `mdhd` is the last
+  /// resort: its duration can include the B-frame composition delay, which gives a lower rate.
+  std::optional<double> frameRate(uint32_t movieTimescale) const {
+    if (decodeSamples == 0 || decodeDuration == 0 || timescale == 0) {
+      const double total = seconds();
+      return total > 0 && sampleCount > 0 ? std::optional(sampleCount / total) : std::nullopt;
+    }
+    const double decoded = double(decodeDuration) / timescale;
+    const double presented = movieTimescale > 0 ? double(presentedDuration) / movieTimescale : 0;
+    const bool trimmed = std::fabs(presented - decoded) * double(decodeSamples) > 2 * decoded;
+    return double(decodeSamples) / (presented > 0 && !trimmed ? presented : decoded);
+  }
 };
 
 /// Text tags from one metadata source; the header merges sources by priority.
@@ -383,6 +419,18 @@ void readSampleSizes(Bytes stsz, Track& track) {
   track.sampleBytes = total;
 }
 
+void readTimeToSample(Bytes stts, Track& track) {
+  if (!stts.has(kFullBoxHeaderSize, 4)) return;
+  const uint32_t count = stts.u32(kFullBoxHeaderSize);
+  const size_t table = kFullBoxHeaderSize + 4;
+  if (!stts.has(table, uint64_t(count) * 8)) throw Unsupported{};
+  for (uint32_t i = 0; i < count; ++i) {
+    const uint64_t samples = stts.u32(table + size_t(i) * 8);
+    track.decodeSamples += samples;
+    track.decodeDuration += samples * stts.u32(table + size_t(i) * 8 + 4);
+  }
+}
+
 void readCompactSampleSizes(Bytes stz2, Track& track) {
   if (!stz2.has(kFullBoxHeaderSize, 8)) return;
   const uint8_t fieldBits = stz2.u8(kFullBoxHeaderSize + 3);
@@ -430,6 +478,7 @@ void readMediaBox(Bytes mdia, Track& track) {
         if (child.type != kStbl) return;
         forEachRequiredBox(child.payload, [&](const Box& table) {
           if (table.type == kStsd) readSampleDescription(table.payload, track);
+          else if (table.type == kStts) readTimeToSample(table.payload, track);
           else if (table.type == kStsz) readSampleSizes(table.payload, track);
           else if (table.type == kStz2) readCompactSampleSizes(table.payload, track);
         });
@@ -438,20 +487,43 @@ void readMediaBox(Bytes mdia, Track& track) {
   });
 }
 
+/// The summed duration of the edits that show media; an empty edit (media time -1) only delays the start.
+std::optional<uint64_t> editedDuration(Bytes edts) {
+  const auto elst = findBox(edts, kElst);
+  if (!elst || !elst->has(0, 8)) return std::nullopt;
+  const bool wide = elst->u8(0) == 1;
+  const size_t entrySize = wide ? 20 : 12;
+  const uint32_t count = elst->u32(4);
+  if (!elst->has(8, uint64_t(count) * entrySize)) return std::nullopt;
+  uint64_t total = 0;
+  for (uint32_t i = 0; i < count; ++i) {
+    const size_t at = 8 + size_t(i) * entrySize;
+    const bool empty = wide ? elst->u64(at + 8) == UINT64_MAX : elst->u32(at + 4) == UINT32_MAX;
+    if (!empty) total += wide ? elst->u64(at) : elst->u32(at);
+  }
+  return total;
+}
+
 Track readTrack(Bytes trak) {
   Track track;
   forEachRequiredBox(trak, [&](const Box& box) {
     if (box.type == kTkhd && box.payload.has(0, 1)) {
       // version/flags, then times, track_ID, reserved and duration (24 or 36 bytes), then
       // reserved(8) and layer/alternate_group/volume/reserved(8), then matrix(36), width, height.
-      const size_t matrixAt = (box.payload.u8(0) == 1 ? 36 : 24) + 16;
+      const bool wide = box.payload.u8(0) == 1;
+      const size_t matrixAt = (wide ? 36 : 24) + 16;
       if (!box.payload.has(matrixAt, 44)) return;
+      track.id = box.payload.u32(wide ? 20 : 12);
+      const uint64_t duration = wide ? box.payload.u64(28) : box.payload.u32(20);
+      if (!track.presentedDuration && duration != (wide ? UINT64_MAX : UINT32_MAX)) track.presentedDuration = duration;
       track.enabled = (box.payload.u32(0) & kTrackEnabledFlag) != 0;
       // The matrix is a, b, u, c, d, v, x, y, w.
       track.matrixC = int32_t(box.payload.u32(matrixAt + 12)) / kFixed16;
       track.matrixD = int32_t(box.payload.u32(matrixAt + 16)) / kFixed16;
       track.headerWidth = box.payload.u32(matrixAt + 36) / kFixed16;
       track.headerHeight = box.payload.u32(matrixAt + 40) / kFixed16;
+    } else if (box.type == kEdts) {
+      if (const auto edited = editedDuration(box.payload)) track.presentedDuration = *edited;
     } else if (box.type == kMdia) {
       readMediaBox(box.payload, track);
     }
@@ -597,55 +669,159 @@ std::string fourccText(uint32_t code) {
   return text;
 }
 
+/// A top-level box header. `cutOff` marks a box that claims more bytes than the file holds.
+struct TopLevelBox {
+  uint32_t type;
+  uint64_t payloadOffset;
+  uint64_t payloadSize;
+  bool cutOff;
+};
+
+std::optional<TopLevelBox> readTopLevelBox(int fd, uint64_t offset, uint64_t fileSize) {
+  uint8_t header[kLargeBoxHeaderSize];
+  if (offset + kBoxHeaderSize > fileSize || !readFully(fd, header, kBoxHeaderSize, offset)) return std::nullopt;
+  Bytes bytes{header, kLargeBoxHeaderSize};
+  uint64_t size = bytes.u32(0);
+  uint64_t headerSize = kBoxHeaderSize;
+  if (size == 1) {
+    if (!readFully(fd, header + kBoxHeaderSize, 8, offset + kBoxHeaderSize)) return std::nullopt;
+    size = bytes.u64(8);
+    headerSize = kLargeBoxHeaderSize;
+  } else if (size == 0) {
+    size = fileSize - offset;
+  }
+  if (size < headerSize) return std::nullopt;
+  return TopLevelBox{bytes.u32(4), offset + headerSize, size - headerSize, size > fileSize - offset};
+}
+
+struct Moov {
+  std::vector<uint8_t> bytes;
+  /// Where the box after `moov` starts.
+  uint64_t end;
+  uint64_t fileSize;
+};
+
 /// Finds the `moov` box among the top-level boxes and reads it whole.
-std::optional<std::vector<uint8_t>> readMoov(int fd) {
+std::optional<Moov> readMoov(int fd, bool* truncatedMoov) {
   struct stat info {};
   if (::fstat(fd, &info) != 0 || !S_ISREG(info.st_mode)) return std::nullopt;
   const uint64_t fileSize = uint64_t(info.st_size);
   uint64_t offset = 0;
-  uint8_t header[kLargeBoxHeaderSize];
-  for (int index = 0; index < kMaxTopLevelBoxes && offset + kBoxHeaderSize <= fileSize; ++index) {
-    if (!readFully(fd, header, kBoxHeaderSize, offset)) return std::nullopt;
-    Bytes bytes{header, kLargeBoxHeaderSize};
-    uint64_t size = bytes.u32(0);
-    const uint32_t type = bytes.u32(4);
-    uint64_t headerSize = kBoxHeaderSize;
-    if (index == 0 && type != kFtyp && !isLeadingBox(type)) return std::nullopt;
-    if (size == 1) {
-      if (!readFully(fd, header + kBoxHeaderSize, 8, offset + kBoxHeaderSize)) return std::nullopt;
-      size = bytes.u64(8);
-      headerSize = kLargeBoxHeaderSize;
-    } else if (size == 0) {
-      size = fileSize - offset;
+  for (int index = 0; index < kMaxTopLevelBoxes; ++index) {
+    const auto box = readTopLevelBox(fd, offset, fileSize);
+    if (!box || (index == 0 && box->type != kFtyp && !isLeadingBox(box->type))) return std::nullopt;
+    if (box->cutOff) {
+      if (box->type == kMoov && truncatedMoov) *truncatedMoov = true;
+      return std::nullopt;
     }
-    if (size < headerSize || size > fileSize - offset) return std::nullopt;
-    if (type == kFtyp && size - headerSize <= 256) {
-      std::vector<uint8_t> ftyp(size_t(size - headerSize));
-      if (!readFully(fd, ftyp.data(), ftyp.size(), offset + headerSize)) return std::nullopt;
+    if (box->type == kFtyp && box->payloadSize <= 256) {
+      std::vector<uint8_t> ftyp(size_t(box->payloadSize));
+      if (!readFully(fd, ftyp.data(), ftyp.size(), box->payloadOffset)) return std::nullopt;
       if (isImageBrand(Bytes{ftyp.data(), ftyp.size()})) return std::nullopt;
-    } else if (type == kMoov) {
-      if (size - headerSize > kMaxMoovBytes) return std::nullopt;
-      std::vector<uint8_t> moov(size_t(size - headerSize));
-      if (!readFully(fd, moov.data(), moov.size(), offset + headerSize)) return std::nullopt;
-      return moov;
+    } else if (box->type == kMoov) {
+      if (box->payloadSize > kMaxMoovBytes) return std::nullopt;
+      std::vector<uint8_t> moov(size_t(box->payloadSize));
+      if (!readFully(fd, moov.data(), moov.size(), box->payloadOffset)) return std::nullopt;
+      return Moov{std::move(moov), box->payloadOffset + box->payloadSize, fileSize};
     }
-    offset += size;
+    offset = box->payloadOffset + box->payloadSize;
   }
   return std::nullopt;
 }
 
+/// `trex`: the sample defaults of one track's fragments.
+void readTrackExtends(Bytes trex, std::vector<Track>& tracks) {
+  if (!trex.has(kFullBoxHeaderSize, 16)) throw Unsupported{};
+  for (Track& track : tracks) {
+    if (track.id != trex.u32(kFullBoxHeaderSize)) continue;
+    track.fragmentSampleDuration = trex.u32(kFullBoxHeaderSize + 8);
+    track.fragmentSampleSize = trex.u32(kFullBoxHeaderSize + 12);
+  }
+}
+
+/// Adds the samples of one `traf` to its track: `tfhd` defaults, then each `trun`.
+void readTrackFragment(Bytes traf, std::vector<Track>& tracks) {
+  constexpr uint32_t kBaseDataOffset = 0x01, kDescriptionIndex = 0x02, kDefaultDuration = 0x08,
+                     kDefaultSize = 0x10;
+  constexpr uint32_t kDataOffset = 0x01, kFirstSampleFlags = 0x04, kSampleDuration = 0x100, kSampleSize = 0x200,
+                     kPerSampleFields = 0xF00;
+  const auto tfhd = findBox(traf, kTfhd);
+  if (!tfhd || !tfhd->has(0, 8)) throw Unsupported{};
+  const uint32_t flags = tfhd->u32(0) & 0x00FFFFFF;
+  const auto track = std::find_if(tracks.begin(), tracks.end(),
+                                  [&](const Track& candidate) { return candidate.id == tfhd->u32(4); });
+  if (track == tracks.end()) throw Unsupported{};
+  size_t at = 8 + (flags & kBaseDataOffset ? 8 : 0) + (flags & kDescriptionIndex ? 4 : 0);
+  uint32_t defaultDuration = track->fragmentSampleDuration, defaultSize = track->fragmentSampleSize;
+  if (flags & kDefaultDuration) {
+    if (!tfhd->has(at, 4)) throw Unsupported{};
+    defaultDuration = tfhd->u32(at);
+    at += 4;
+  }
+  if (flags & kDefaultSize) {
+    if (!tfhd->has(at, 4)) throw Unsupported{};
+    defaultSize = tfhd->u32(at);
+  }
+  forEachRequiredBox(traf, [&](const Box& box) {
+    if (box.type != kTrun) return;
+    const Bytes trun = box.payload;
+    if (!trun.has(0, 8)) throw Unsupported{};
+    const uint32_t runFlags = trun.u32(0) & 0x00FFFFFF;
+    const uint32_t count = trun.u32(4);
+    const size_t first = 8 + (runFlags & kDataOffset ? 4 : 0) + (runFlags & kFirstSampleFlags ? 4 : 0);
+    const size_t stride = 4 * size_t(std::popcount(runFlags & kPerSampleFields));
+    if (!trun.has(first, uint64_t(count) * stride)) throw Unsupported{};
+    uint64_t duration = uint64_t(count) * defaultDuration, bytes = uint64_t(count) * defaultSize;
+    if (runFlags & (kSampleDuration | kSampleSize)) {
+      const size_t sizeAt = runFlags & kSampleDuration ? 4 : 0;
+      if (runFlags & kSampleDuration) duration = 0;
+      if (runFlags & kSampleSize) bytes = 0;
+      for (uint32_t i = 0; i < count; ++i) {
+        const size_t sample = first + size_t(i) * stride;
+        if (runFlags & kSampleDuration) duration += trun.u32(sample);
+        if (runFlags & kSampleSize) bytes += trun.u32(sample + sizeAt);
+      }
+    }
+    track->sampleCount += count;
+    track->sampleBytes += bytes;
+    track->decodeSamples += count;
+    track->decodeDuration += duration;
+  });
+}
+
+/// Adds the samples of each `moof` after `moov` to their tracks. A box cut off by the end of the
+/// file ends the scan: it is the fragment a recorder is still writing.
+void readFragments(int fd, const Moov& moov, std::vector<Track>& tracks) {
+  std::vector<uint8_t> moof;
+  uint64_t offset = moov.end;
+  for (int index = 0;; ++index) {
+    if (index == kMaxFragmentBoxes) throw Unsupported{};
+    const auto box = readTopLevelBox(fd, offset, moov.fileSize);
+    if (!box || box->cutOff) return;
+    if (box->type == kMoof) {
+      if (box->payloadSize > kMaxMoovBytes) throw Unsupported{};
+      moof.resize(size_t(box->payloadSize));
+      if (!readFully(fd, moof.data(), moof.size(), box->payloadOffset)) throw Unsupported{};
+      forEachRequiredBox(Bytes{moof.data(), moof.size()}, [&](const Box& child) {
+        if (child.type == kTraf) readTrackFragment(child.payload, tracks);
+      });
+    }
+    offset = box->payloadOffset + box->payloadSize;
+  }
+}
+
 } // namespace
 
-std::optional<ContainerHeader> readHeader(int fd) noexcept {
+std::optional<ContainerHeader> readHeader(int fd, bool* truncatedMoov) noexcept {
   try {
-    auto moov = readMoov(fd);
+    const auto moov = readMoov(fd, truncatedMoov);
     if (!moov) return std::nullopt;
-    Bytes bytes{moov->data(), moov->size()};
+    Bytes bytes{moov->bytes.data(), moov->bytes.size()};
 
     uint32_t timescale = 0;
     uint64_t duration = 0;
     std::optional<double> movieCreatedMs;
-    bool fragmented = false;
+    std::optional<Bytes> movieExtends;
     std::vector<Track> tracks;
     std::optional<Location> threeGpp;
     Tags quickTimeKeys, itemTags, userData;
@@ -667,15 +843,27 @@ std::optional<ContainerHeader> readHeader(int fd) noexcept {
           break;
         case kUdta: readUserData(box.payload, quickTimeKeys, itemTags, userData, threeGpp); break;
         case kMeta: readMeta(box.payload, quickTimeKeys, itemTags); break;
-        case kMvex: fragmented = true; break;
+        case kMvex: movieExtends = box.payload; break;
         default: break;
       }
     });
-    // Fragmented files keep durations and sample tables in `moof` boxes; the platform reader handles them.
-    if (fragmented || timescale == 0 || duration == 0) return std::nullopt;
+    if (timescale == 0) return std::nullopt;
+    double durationMs = double(duration) / timescale * kMillisPerSecond;
+    // Fragmented files keep their sample tables in `moof` boxes after `moov`, and often leave the durations zero.
+    if (movieExtends) {
+      forEachRequiredBox(*movieExtends, [&](const Box& box) {
+        if (box.type == kTrex) readTrackExtends(box.payload, tracks);
+      });
+      readFragments(fd, *moov, tracks);
+      for (Track& track : tracks) {
+        track.duration = std::max(track.duration, track.decodeDuration);
+        durationMs = std::max(durationMs, track.seconds() * kMillisPerSecond);
+      }
+    }
+    if (!(durationMs > 0)) return std::nullopt;
 
     ContainerHeader header;
-    header.durationMs = double(duration) / timescale * kMillisPerSecond;
+    header.durationMs = durationMs;
     double bitRate = 0;
     // A disabled track is not presented, such as the chapter images of an audiobook. A file
     // without any enabled track is written wrong, and players show all of its tracks.
@@ -689,7 +877,7 @@ std::optional<ContainerHeader> readHeader(int fd) noexcept {
         video.width = track.codedWidth > 0 ? track.codedWidth : track.headerWidth;
         video.height = track.codedHeight > 0 ? track.codedHeight : track.headerHeight;
         video.rotationDegrees = rotationDegrees(track);
-        if (seconds > 0 && track.sampleCount > 0) video.frameRate = track.sampleCount / seconds;
+        video.frameRate = track.frameRate(timescale);
         video.codecTag = fourccText(track.format);
         header.video = video;
       } else if (track.handler == kSoun && !header.audio && track.format != 0) {

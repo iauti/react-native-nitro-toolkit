@@ -43,6 +43,8 @@ The file exists, but the reader cannot use it:
 - Its extension says audio or video, but neither the C++ reader nor the
   platform reader can parse it. The file can be truncated, still being
   written, or encrypted (DRM).
+- It is an MP4, MOV or M4A file that ends inside its `moov` box (the header),
+  such as an interrupted download.
 
 A file with an unknown extension that is not media does not reject; it
 resolves with `kind: 'unknown'`.
@@ -90,8 +92,9 @@ after the app has started.
 ## A read is slow
 
 - A fragmented MP4 (common for files from some screen recorders and web
-  downloads) has no complete `moov` box, so the platform reader runs. That is
-  slower, but it still does not decode samples.
+  downloads) keeps its sample tables in one `moof` box per fragment. The C++
+  reader reads each of them, so a file with thousands of fragments takes
+  longer. It still does not read or decode samples.
 - Android `content://` URIs from cloud providers can download the file before
   the read. See [Put a time limit on an untrusted source](RECIPES.md#put-a-time-limit-on-an-untrusted-source).
 - Measure a Release build. A Debug build compiles the C++ reader without

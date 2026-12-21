@@ -14,8 +14,7 @@ export interface AudioTrackInfo {
   /**
    * The four-character codec code. It is the sample-entry code (`mp4a`) on both
    * platforms when the shared MP4/MOV reader reads the file. For other files,
-   * and fragmented MP4, it is a Core Audio code on iOS (`.mp3`, `aac `) and
-   * missing on Android.
+   * it is a Core Audio code on iOS (`.mp3`, `aac `) and missing on Android.
    */
   readonly codecTag?: string
 }
