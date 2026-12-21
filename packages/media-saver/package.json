@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/media-saver",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Save files to Photos and MediaStore in React Native, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
