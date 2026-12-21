@@ -27,9 +27,9 @@ struct TrackOptions {
   /// Replaces the sample size table: 30 samples of 1000 bytes.
   std::string sampleSizes = box("stsz", be32(0) + be32(1000) + be32(30));
   /// An `stts` box; none by default.
-  std::string timeToSample;
+  std::string timeToSample = {};
   /// An `edts` box; none by default.
-  std::string edits;
+  std::string edits = {};
 };
 
 /// `stts` with one run of `count` samples of `delta` each.
