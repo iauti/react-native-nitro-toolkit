@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/share",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Share files with the system share sheet and open them in React Native, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
