@@ -121,7 +121,7 @@ Display size: swap `width` and `height` when `rotationDegrees` is 90 or 270.
 | --- | --- | --- |
 | `width`, `height` | `number` | Encoded size, before rotation. A pixel aspect ratio (anamorphic video) is not applied |
 | `rotationDegrees` | `number` | 0, 90, 180 or 270, clockwise, from the track matrix. A mirror is not reported |
-| `frameRate?` | `number` | Average: sample count over track duration |
+| `frameRate?` | `number` | Average. MP4/MOV: sample count over the edit list's duration (ffprobe's stream duration), or over the sample durations when there is no edit or it trims the track. Missing on Android for MKV, WebM and AVI |
 | `codec` | `VideoCodec` | `'h264'`, `'hevc'`, `'av1'`, `'vp8'`, `'vp9'`, `'prores'`, `'mpeg4'`, `'h263'` or `'other'` |
 | `codecTag?` | `string` | Four-character code. C++ reader: the sample-entry code (`avc1`, `hvc1`) on both platforms. Fallback: the AVFoundation code on iOS, missing on Android |
 
@@ -187,8 +187,9 @@ It returns `undefined` for any error that does not come from this package.
 | File | iOS | Android |
 | --- | --- | --- |
 | JPEG, HEIC, PNG, WebP, DNG… | ImageIO properties (no pixel decode) | `BitmapFactory` bounds + androidx `ExifInterface` |
-| MP4, MOV, M4A, 3GP | Shared C++ `moov` reader | Same C++ reader over JNI |
-| Fragmented MP4, other audio/video, damaged MP4 headers | `AVURLAsset` | `MediaMetadataRetriever` + `MediaExtractor` |
+| MP4, MOV, M4A, 3GP, fragmented MP4 | Shared C++ `moov` reader | Same C++ reader over JNI |
+| Other audio/video, damaged MP4 headers | `AVURLAsset` | `MediaMetadataRetriever` + `MediaExtractor` |
+| MP4 that ends inside its `moov` box | Rejects `unreadable` | Rejects `unreadable` |
 | Unknown extension | C++ reader, then ImageIO, then AVFoundation | C++ reader, then image reader, then A/V reader |
 
 See [Performance](PERFORMANCE.md) for how the C++ reader works and what it

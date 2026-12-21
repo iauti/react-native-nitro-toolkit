@@ -41,8 +41,8 @@ export interface MediaInfo {
   /**
    * Overall bit rate in bits per second, for audio and video. When the
    * shared MP4/MOV reader reads the file, it is the sum of each track's sample
-   * bytes over its duration. For other files, and fragmented MP4, iOS sums the
-   * tracks' estimated rates and Android reads the container's value.
+   * bytes over its duration. For other files, iOS sums the tracks' estimated
+   * rates and Android reads the container's value.
    */
   readonly bitRate?: number
   /** Present when {@linkcode MediaInfo.kind} is `'image'`. */

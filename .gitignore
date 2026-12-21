@@ -6,3 +6,6 @@ ios/Pods/
 .DS_Store
 .worktrees/
 .superpowers/
+
+# Real-world test corpus (apps/example/scripts/corpus/build.mjs)
+apps/example/.corpus/

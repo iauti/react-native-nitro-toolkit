@@ -19,4 +19,8 @@ using OptionalMediaInfo = std::optional<MediaInfo>;
  */
 OptionalMediaInfo readContainerMediaInfo(int fd) noexcept;
 
+/// Like `readContainerMediaInfo`, and sets `truncatedMoov` when the file is cut
+/// off inside its `moov` box: then no reader can use it.
+OptionalMediaInfo readContainerMediaInfo(int fd, bool& truncatedMoov) noexcept;
+
 } // namespace margelo::nitro::mediameta

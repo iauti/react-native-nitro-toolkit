@@ -10,13 +10,15 @@ internal object ContainerReader {
   /**
    * Reads the `moov` box of the file open at [fd] without MediaMetadataRetriever or
    * MediaExtractor. Only the metadata fields are set. Returns `null` when the reader
-   * does not understand the file, such as a pipe from a provider or a fragmented MP4.
+   * does not understand the file, such as a pipe from a provider. Throws
+   * `java.io.EOFException` when the file ends inside its `moov` box.
    */
   @JvmStatic
   @DoNotStrip
   @Keep
   external fun read(fd: Int): MediaInfo?
 
+  /** Throws [EOFException] when the file ends inside its `moov` box. */
   fun read(source: MediaSource): MediaDetails? {
     val info = source.open().use { read(it.fd) } ?: return null
     return MediaDetails(

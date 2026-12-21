@@ -10,7 +10,8 @@ const ERROR_CODES = [
  * - `invalid-location`: an unsafe path, a malformed URI, an unsupported
  *   scheme, or a path that leaves its managed root.
  * - `invalid-operation`: the destination exists, a parent is missing, the
- *   handle is closed, an atomic install is not possible, or the cursor is bad.
+ *   handle is closed, an atomic install is not possible, the cursor is bad,
+ *   or the bytes or text are not valid in the encoding.
  * - `resource-limit`: text is larger than `maxByteCount`, or a count or offset
  *   is out of the platform's range.
  * - `http`: `fetchBase64` got an HTTP status that is not 2xx.

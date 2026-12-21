@@ -84,7 +84,12 @@ std::chrono::system_clock::time_point timePoint(double millisSince1970) {
 } // namespace
 
 OptionalMediaInfo readContainerMediaInfo(int fd) noexcept {
-  const auto header = isobmff::readHeader(fd);
+  bool truncatedMoov = false;
+  return readContainerMediaInfo(fd, truncatedMoov);
+}
+
+OptionalMediaInfo readContainerMediaInfo(int fd, bool& truncatedMoov) noexcept {
+  const auto header = isobmff::readHeader(fd, &truncatedMoov);
   if (!header) return std::nullopt;
   try {
     std::optional<VideoTrackInfo> video;

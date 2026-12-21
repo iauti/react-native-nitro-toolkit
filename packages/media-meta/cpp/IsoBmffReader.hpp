@@ -11,6 +11,7 @@ struct VideoTrack {
   double width = 0;
   double height = 0;
   double rotationDegrees = 0;
+  /// Samples over their summed decode durations (`stts`, `trun`), as ffprobe's `avg_frame_rate`.
   std::optional<double> frameRate;
   /// Sample-entry code, such as `avc1` or `hvc1`.
   std::string codecTag;
@@ -55,11 +56,13 @@ struct ContainerHeader {
  * Reads the header of the ISO base media file (MP4, MOV, M4A, 3GP) open at `fd`.
  *
  * Reads the top-level box headers and the whole `moov` box with `pread`, so the
- * descriptor's offset is not used or changed. Returns `std::nullopt` for anything
- * it does not fully understand: other containers, HEIC/AVIF images, fragmented
- * files, no audio or video track, or a damaged header. Callers then use the
- * platform reader. Never throws.
+ * descriptor's offset is not used or changed. A fragmented file also has each
+ * `moof` box read, for the sample counts and durations; `mdat` is never read.
+ * Returns `std::nullopt` for anything it does not fully understand: other
+ * containers, HEIC/AVIF images, no audio or video track, or a damaged header.
+ * Callers then use the platform reader. Sets `*truncatedMoov` when the file is
+ * cut off inside its `moov` box, which no reader can use. Never throws.
  */
-std::optional<ContainerHeader> readHeader(int fd) noexcept;
+std::optional<ContainerHeader> readHeader(int fd, bool* truncatedMoov = nullptr) noexcept;
 
 } // namespace margelo::nitro::mediameta::isobmff

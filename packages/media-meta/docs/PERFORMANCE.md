@@ -26,9 +26,15 @@ a 0.5 s clip. The reader gets the duration, the track sizes and rotation,
 the codec tags, the frame rate, the bit rate, the creation time and the
 ISO 6709 location from `moov`.
 
-The reader returns nothing when it is not sure. Examples are fragmented MP4
-(`moof`), a damaged or truncated header, an unknown duration, more than 64
-tracks, and a `moov` box larger than 32 MB. The limits keep a hostile file from
+A fragmented MP4 keeps its sample tables in a `moof` box per fragment. The
+reader then also reads each `moof` box (a few KB) and skips each `mdat`, so
+the cost grows with the number of fragments, not with the file size.
+
+The reader returns nothing when it is not sure. Examples are a damaged
+header, an unknown duration, more than 64 tracks, a `moov` or `moof` box
+larger than 32 MB, and more than 65536 top-level boxes in a fragmented file.
+A file that ends inside its `moov` box is truncated: `inspect` rejects it
+with `unreadable` on both platforms. The limits keep a hostile file from
 using much memory. Then the platform reader runs. It is slower, and it returns
 less on Android: no `codecTag`, `make`, `model` or `software`. Its `bitRate` is
 the platform's estimate.

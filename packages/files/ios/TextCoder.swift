@@ -4,6 +4,10 @@ import Foundation
 enum TextCoder {
   static func decode(_ data: Data, as encoding: TextEncoding) throws -> String {
     guard let stringEncoding = stringEncoding(encoding) else { return data.base64EncodedString() }
+    // Foundation drops the odd last byte of UTF-16 without an error.
+    if encoding != .utf8, data.count % 2 != 0 {
+      throw FileToolkitError.invalidOperation("file is not valid \(encoding.stringValue) text: odd byte count")
+    }
     guard let text = String(data: data, encoding: stringEncoding) else {
       throw FileToolkitError.invalidOperation("file is not valid \(encoding.stringValue) text")
     }

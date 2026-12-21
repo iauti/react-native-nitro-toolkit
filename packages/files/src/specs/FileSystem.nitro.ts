@@ -79,7 +79,9 @@ export interface FileSystem
   /**
    * Read and decode a whole file. Rejects with
    * `[file-toolkit/resource-limit]` when the file has more than
-   * `maxByteCount` bytes. Use `openReader` for large or binary files.
+   * `maxByteCount` bytes, and with `[file-toolkit/invalid-operation]` when the
+   * bytes are not valid text in `encoding`, such as UTF-16 with an odd byte
+   * count. Use `openReader` for large or binary files.
    */
   readText(options: ReadTextOptions): Promise<string>
   /** Encode and write text, then resolve with the metadata of the destination. */

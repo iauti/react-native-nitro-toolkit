@@ -47,7 +47,7 @@
     "lint-ci": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --max-warnings 0",
     "test": "tsc -p tests/tsconfig.json --noEmit && bun run test:cpp",
     "test:cpp": "clang++ -std=c++20 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all cpp/IsoBmffReader.cpp cpp/MetadataText.cpp tests/cpp/IsoBmffReaderTest.cpp -o \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" && \"${TMPDIR:-/tmp}/media-meta-isobmff-test\" tests/cpp/fixtures",
-    "test:swift": "swiftc -swift-version 5 ios/MetadataDates.swift tests/swift/main.swift -o \"${TMPDIR:-/tmp}/media-meta-dates-test\" && \"${TMPDIR:-/tmp}/media-meta-dates-test\"",
+    "test:swift": "swiftc -swift-version 5 ios/MetadataDates.swift ios/String+mediaUriFileName.swift tests/swift/main.swift -o \"${TMPDIR:-/tmp}/media-meta-dates-test\" && \"${TMPDIR:-/tmp}/media-meta-dates-test\"",
     "typescript": "node scripts/build-typescript.mjs",
     "specs": "tsc --noEmit false && nitrogen --logLevel=\"debug\"",
     "prepack": "bun run specs && bun run test && bun run lint-ci && bun run typescript"

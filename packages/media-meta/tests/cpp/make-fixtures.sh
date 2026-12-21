@@ -25,7 +25,7 @@ ffmpeg "${q[@]}" "${av[@]}" -t 0.5 -c:v libx265 -x265-params log-level=none -tag
 # audio only
 ffmpeg "${q[@]}" -f lavfi -i sine=frequency=440:sample_rate=22050 -t 0.5 -c:a aac -ac 1 audio.m4a
 ffmpeg "${q[@]}" -f lavfi -i sine=frequency=440:sample_rate=44100 -t 0.5 -c:a libmp3lame -ac 2 mp3-in.mp4
-# fragmented: the reader declines it
+# fragmented (empty moov): samples and durations come from the moof boxes
 ffmpeg "${q[@]}" "${av[@]}" -t 0.5 "${h264[@]}" -c:a aac -movflags frag_keyframe+empty_moov fragmented.mp4
 # 96 kHz: more than the sample entry can state, so the rate comes from esds, alac and dfLa
 hires=(-f lavfi -i sine=frequency=440:sample_rate=96000 -t 0.3 -ac 2)

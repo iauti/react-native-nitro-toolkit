@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "fixed": [["react-native-nitro-*"]],
+  "fixed": [["@nitro-toolkit/*"]],
   "updateInternalDependencies": "patch",
   "changelog": ["@changesets/changelog-github", { "repo": "iauti/react-native-nitro-toolkit" }],
   "commit": false,
