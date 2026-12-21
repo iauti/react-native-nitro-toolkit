@@ -58,10 +58,10 @@ export interface MediaInfo {
    * Overall bit rate in bits per second (bit/s), for audio and video.
    *
    * @remarks
-   * For MP4, MOV, M4A and 3GP files that the shared C++ reader reads, it is
-   * the sum of each track's sample bytes over its duration, on both
-   * platforms. For other files and fragmented MP4: iOS sums the tracks'
-   * estimated rates; Android reads the container's value.
+   * For MP4, MOV, M4A and 3GP files, including fragmented MP4, the shared C++
+   * reader gives the sum of each track's sample bytes over its duration, on
+   * both platforms. For other files, iOS sums the tracks' estimated rates;
+   * Android reads the container's value.
    */
   readonly bitRate?: number
   /** Image dimensions and orientation. Present when {@linkcode MediaInfo.kind} is `'image'`. */

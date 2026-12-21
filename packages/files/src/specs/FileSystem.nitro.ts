@@ -179,14 +179,14 @@ export interface FileSystem
   list(options: ListOptions): Promise<FilePage>
   /**
    * Read and decode a whole file into a string. Use `openReader` for large
-   * files.
+   * or binary files.
    *
    * @param options - The file, encoding and byte limit.
    * @returns The decoded text, or base64 for `encoding: 'base64'`.
    * @throws `[file-toolkit/resource-limit]` when the file has more than
    *   `maxByteCount` bytes, or `maxByteCount` is above the platform limit.
    * @throws `[file-toolkit/invalid-operation]` when the bytes are not valid
-   *   for `encoding`.
+   *   text in `encoding`, such as UTF-16 with an odd byte count.
    *
    * @example
    * ```ts

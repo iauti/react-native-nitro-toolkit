@@ -37,7 +37,8 @@ final class HybridMediaInspector: HybridMediaInspectorSpec {
       }
       return MediaInfo(
         uri: uri,
-        name: file.name,
+        // As the caller spelled it: the file system can return another Unicode normalization.
+        name: uri.mediaUriFileName ?? file.name,
         mimeType: file.contentType?.preferredMIMEType,
         byteCount: file.byteCount,
         modifiedAt: file.modifiedAt,

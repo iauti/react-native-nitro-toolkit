@@ -19,10 +19,10 @@ export interface AudioTrackInfo {
    * The raw four-character codec code, such as `mp4a` or `sowt`.
    *
    * @remarks
-   * For MP4, MOV, M4A and 3GP files that the shared C++ reader reads, it is
-   * the sample-entry code on both platforms. For other files and fragmented
-   * MP4: iOS gives the Core Audio format code (`.mp3`, `aac `); Android
-   * leaves it out.
+   * For MP4, MOV, M4A and 3GP files, including fragmented MP4, the shared C++
+   * reader gives the sample-entry code on both platforms. For other files,
+   * iOS gives the Core Audio format code (`.mp3`, `aac `); Android leaves it
+   * out.
    */
   readonly codecTag?: string
 }

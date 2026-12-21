@@ -23,13 +23,16 @@ export interface VideoTrackInfo {
    */
   readonly rotationDegrees: number
   /**
-   * Frame rate in frames per second, such as 29.97 or 60.
+   * Average frame rate in frames per second, such as 29.97 or 60.
    *
    * @remarks
-   * For MP4, MOV, M4A and 3GP files that the shared C++ reader reads, it is
-   * the average rate: sample count over track duration. For other files and
-   * fragmented MP4: iOS gives the track's nominal rate; Android gives the
-   * container's stated rate, or the frame count over the duration.
+   * For MP4, MOV and 3GP files, including fragmented MP4, the shared C++
+   * reader gives the sample count over the time the edit list shows the
+   * track (ffprobe's stream duration), or over the samples' own durations
+   * when there is no edit list or the edit trims the track. For other files,
+   * iOS gives the track's nominal rate and Android the container's stated
+   * rate. Android gives none for MKV, WebM or AVI: `MediaExtractor` does not
+   * report it for them.
    */
   readonly frameRate?: number
   /**
@@ -41,8 +44,8 @@ export interface VideoTrackInfo {
    * The raw four-character codec code, such as `avc1` or `hvc1`.
    *
    * @remarks
-   * For MP4, MOV and 3GP files that the shared C++ reader reads, it is the
-   * sample-entry code on both platforms. For other files and fragmented MP4:
+   * For MP4, MOV and 3GP files, including fragmented MP4, the shared C++
+   * reader gives the sample-entry code on both platforms. For other files,
    * iOS gives the AVFoundation media subtype; Android leaves it out.
    */
   readonly codecTag?: string

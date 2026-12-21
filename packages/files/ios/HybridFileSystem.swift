@@ -130,7 +130,9 @@ final class HybridFileSystem: HybridFileSystemSpec {
       let limit = try Self.checkedInt(options.maxByteCount, name: "maxByteCount")
       let handle = try FileHandle(forReadingFrom: url)
       defer { try? handle.close() }
-      let data = try handle.read(upToCount: limit + 1) ?? Data()
+      // One byte more than the limit tells a file that is too large. A limit of
+      // Int.max cannot overflow: no file is larger.
+      let data = try handle.read(upToCount: limit == Int.max ? limit : limit + 1) ?? Data()
       guard data.count <= limit else {
         throw FileToolkitError.limitExceeded("file exceeds maxByteCount")
       }

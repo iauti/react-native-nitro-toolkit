@@ -13,8 +13,9 @@ const ERROR_CODES = [
  *   unsupported scheme, or a path that leaves its managed root.
  * - `'invalid-operation'`: the destination exists, a parent or entry is
  *   missing, a directory is not empty, the reader or writer is closed, an
- *   atomic install is not possible, the text is not valid for the encoding, or
- *   the list cursor is invalid.
+ *   atomic install is not possible, the bytes or text are not valid for the
+ *   encoding (such as UTF-16 with an odd byte count), or the list cursor is
+ *   invalid.
  * - `'resource-limit'`: a file is larger than `maxByteCount`, or a count or
  *   offset is above the platform limit.
  * - `'http'`: `fetchBase64` got an HTTP status that is not 2xx.

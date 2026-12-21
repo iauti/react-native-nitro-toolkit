@@ -30,14 +30,14 @@ static bool check(bool ok, const char* condition, int line) {
 
 static bool near(double actual, double expected, double tolerance) { return std::fabs(actual - expected) <= tolerance; }
 
-static std::optional<ContainerHeader> read(const std::string& path) {
+static std::optional<ContainerHeader> read(const std::string& path, bool* truncatedMoov = nullptr) {
   const int fd = ::open(path.c_str(), O_RDONLY);
   if (fd < 0) {
     std::fprintf(stderr, "cannot open %s\n", path.c_str());
     ++failures;
     return std::nullopt;
   }
-  auto header = readHeader(fd);
+  auto header = readHeader(fd, truncatedMoov);
   ::close(fd);
   return header;
 }
@@ -50,8 +50,51 @@ static std::string writeTemp(const std::string& name, const std::string& bytes) 
   return path;
 }
 
-static std::optional<ContainerHeader> readMovie(const std::string& moovChildren) {
-  return read(writeTemp("built.mp4", boxes::movie(moovChildren)));
+static std::optional<ContainerHeader> readMovie(const std::string& moovChildren, const std::string& after = "") {
+  return read(writeTemp("built.mp4", boxes::movie(moovChildren) + after));
+}
+
+static std::optional<double> frameRate(const std::optional<ContainerHeader>& header) {
+  return header && header->video ? header->video->frameRate : std::nullopt;
+}
+
+/// Frame rates from the edit list and the decode durations, and fragmented files.
+static void checkTiming() {
+  using namespace boxes;
+  const std::string sizes25 = box("stsz", be32(0) + be32(1000) + be32(25));
+  // 25 frames of 40 ms; mdhd also counts an 80 ms B-frame delay, which the edit skips.
+  auto h = readMovie(mvhd() + trak({.duration = 1080, .sampleSizes = sizes25, .timeToSample = stts(25, 40),
+                                    .edits = edts({{1000, 80}})}));
+  CHECK(frameRate(h) == 25);
+  // An empty edit delays the start; it shows no frames.
+  h = readMovie(mvhd(1500) + trak({.duration = 1500, .sampleSizes = sizes25, .timeToSample = stts(25, 40),
+                                   .edits = edts({{500, -1}, {1000, 0}})}));
+  CHECK(frameRate(h) == 25);
+  // A trimmed export: the edit shows 1 s of 4 s of samples, so the rate comes from the samples.
+  h = readMovie(mvhd() + trak({.duration = 4000, .sampleSizes = box("stsz", be32(0) + be32(1000) + be32(100)),
+                               .timeToSample = stts(100, 40), .edits = edts({{1000, 0}})}));
+  CHECK(frameRate(h) == 25);
+
+  // Fragmented: trex gives 50-byte samples; one run uses the tfhd duration, one has its own fields.
+  const std::string moov = mvhd(0) + trak({.duration = 0, .sampleSizes = box("stsz", be32(0) + be32(0) + be32(0))}) +
+                           box("mvex", box("trex", be32(0) + be32(1) + be32(1) + be32(0) + be32(50) + be32(0)));
+  const std::string tfhd = box("tfhd", be32(0x08) + be32(1) + be32(40));
+  std::string samples;
+  for (int i = 0; i < 5; ++i) samples += be32(40) + be32(100);
+  const std::string runs = box("trun", be32(0) + be32(25)) + box("trun", be32(0x300) + be32(5) + samples);
+  const std::string fragment = box("moof", box("traf", tfhd + runs)) + box("mdat", zeros(16));
+  if (h = readMovie(moov, fragment + fragment); CHECK(h && h->video)) {
+    CHECK(h->durationMs == 2400);
+    CHECK(h->video->frameRate == 25);
+    CHECK(h->bitRate && near(*h->bitRate, 2 * (25 * 50 + 5 * 100) * 8 / 2.4, 1e-6));
+  }
+  // A fragment still being written ends the scan.
+  if (h = readMovie(moov, fragment + be32(1000) + "moof"); CHECK(h.has_value())) CHECK(h->durationMs == 1200);
+  // More samples than the run holds, and a run for a track that does not exist.
+  CHECK(!readMovie(moov, box("moof", box("traf", tfhd + box("trun", be32(0x300) + be32(UINT32_MAX))))));
+  CHECK(!readMovie(moov, box("moof", box("traf", box("tfhd", be32(0) + be32(9)) + runs))));
+  // No fragments at all: nothing gives a duration.
+  CHECK(!readMovie(moov));
 }
 
 /// Headers that ffmpeg does not write: hostile sizes, unknown values and rare but valid features.
@@ -172,19 +215,32 @@ int main(int argc, char** argv) {
     CHECK(h && h->audio && h->audio->sampleRate == 96000 && h->audio->channelCount == 2);
   }
 
-  checkBuiltHeaders();
+  // ffprobe: duration 0.523242 s, avg_frame_rate 25600/893.
+  if (auto h = read(dir + "/fragmented.mp4"); CHECK(h.has_value())) {
+    CHECK(near(h->durationMs, 523.242, 0.01));
+    CHECK(h->video && h->video->frameRate && near(*h->video->frameRate, 25600.0 / 893, 1e-9));
+    CHECK(h->audio && h->audio->sampleRate == 44100);
+    CHECK(h->bitRate && *h->bitRate > 0);
+  }
 
-  CHECK(!read(dir + "/fragmented.mp4"));
+  checkBuiltHeaders();
+  checkTiming();
+
   CHECK(!read(writeTemp("notes.txt", "plain text, not a container")));
   const std::string heic("\0\0\0\x18" "ftypheic\0\0\0\0mif1heic", 24);
   CHECK(!read(writeTemp("fake.heic", heic)));
   CHECK(!read(writeTemp("empty.mp4", "")));
   // A moov that claims more bytes than the file holds.
   const std::string truncated("\0\0\0\x10" "ftypisom\0\0\0\0" "\x7f\0\0\0moov", 24);
-  CHECK(!read(writeTemp("truncated.mp4", truncated)));
+  bool truncatedMoov = false;
+  CHECK(!read(writeTemp("truncated.mp4", truncated), &truncatedMoov) && truncatedMoov);
+  // A cut-off `mdat` is not a cut-off header.
+  truncatedMoov = false;
+  const std::string cutMdat("\0\0\0\x10" "ftypisom\0\0\0\0" "\x7f\0\0\0mdat", 24);
+  CHECK(!read(writeTemp("truncated.mp4", cutMdat), &truncatedMoov) && !truncatedMoov);
 
   // Damaged files must give nullopt or a header, never a crash (run under -fsanitize=address,undefined).
-  for (const char* name : {"rotated-faststart.mp4", "iphone-style.mov", "audio.m4a", "alac96.m4a"}) {
+  for (const char* name : {"rotated-faststart.mp4", "iphone-style.mov", "audio.m4a", "alac96.m4a", "fragmented.mp4"}) {
     std::ifstream in(dir + "/" + name, std::ios::binary);
     const std::string original((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
     std::mt19937 random(42);

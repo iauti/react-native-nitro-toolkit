@@ -20,7 +20,7 @@ export interface MediaTags {
    *
    * @remarks
    * Android: missing for audio and video files that the platform reader
-   * reads (fragmented MP4, MKV, WebM, MP3).
+   * reads (MKV, WebM, MP3).
    */
   readonly make?: string
   /**
@@ -28,7 +28,7 @@ export interface MediaTags {
    *
    * @remarks
    * Android: missing for audio and video files that the platform reader
-   * reads (fragmented MP4, MKV, WebM, MP3).
+   * reads (MKV, WebM, MP3).
    */
   readonly model?: string
   /**
@@ -36,7 +36,7 @@ export interface MediaTags {
    *
    * @remarks
    * Android: missing for audio and video files that the platform reader
-   * reads (fragmented MP4, MKV, WebM, MP3).
+   * reads (MKV, WebM, MP3).
    */
   readonly software?: string
 }

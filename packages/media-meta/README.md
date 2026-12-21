@@ -328,8 +328,8 @@ when there is one. Dolby Vision tracks map to their base codec (`h264`,
 | `inspect` URIs | `file://`, absolute paths | `file://`, absolute paths, `content://` |
 | `inspectLibraryAsset` ids | `PHAsset` local identifier, `ph://…` | MediaStore, photo picker and media documents `content://` URIs |
 | Images | ImageIO header read | `BitmapFactory` bounds + androidx `ExifInterface` |
-| MP4, MOV, M4A, 3GP | Shared C++ reader | Same C++ reader over JNI |
-| Other audio/video, fragmented MP4 | AVFoundation (`AVURLAsset`) | `MediaMetadataRetriever` + `MediaExtractor` |
+| MP4, MOV, M4A, 3GP, fragmented MP4 | Shared C++ reader | Same C++ reader over JNI |
+| Other audio/video | AVFoundation (`AVURLAsset`) | `MediaMetadataRetriever` + `MediaExtractor` |
 | `codecTag` from the fallback reader | Core Audio / AVFoundation code | Missing |
 | `make`, `model`, `software` from the fallback reader | Present when the file has them | Missing |
 | `LibraryAssetInfo.location` | Present when recorded | Always missing |
@@ -356,7 +356,7 @@ const info = await MediaMeta.inspect(uri).catch((error: unknown) => {
 | `invalid-uri` | `inspect`: the URI is not `file://`, an absolute path, or (Android) `content://`. `inspectLibraryAsset`, Android only: `id` is not a media `content://` URI, or MediaStore has no table for it |
 | `not-found` | `inspect`: nothing exists at the URI |
 | `permission` | The app may not read the file or the library. Android: MediaStore hides rows the app may not read, so a missing row without full media access rejects with this code too |
-| `unreadable` | `inspect`: the source exists but cannot be opened (not a regular file, attributes unreadable, or an Android provider returns no file), or its type says audio or video but no reader can parse the header. `inspectLibraryAsset`, Android only: the library returned no answer |
+| `unreadable` | `inspect`: the source exists but cannot be opened (not a regular file, attributes unreadable, or an Android provider returns no file), or its type says audio or video but no reader can parse the header, or an MP4 or MOV file ends inside its `moov` box. `inspectLibraryAsset`, Android only: the library returned no answer |
 | `timeout` | Android only: a content provider did not open the file in 60 seconds |
 | `unavailable` | Android only: called before React Native's application context exists |
 
@@ -369,8 +369,8 @@ const info = await MediaMeta.inspect(uri).catch((error: unknown) => {
   Call `inspectLibraryAsset` with the asset id.
 - **`location` is missing on Android.** Grant `ACCESS_MEDIA_LOCATION` and call
   `inspect` on the MediaStore URI. Photo picker URIs never carry a location.
-- **iOS and Android numbers differ.** For MP4, MOV, M4A and 3GP both use the
-  same C++ reader. Other formats use the platform readers, so `bitRate`,
+- **iOS and Android numbers differ.** For MP4, MOV, M4A and 3GP (fragmented MP4
+  too) both use the same C++ reader. Other formats use the platform readers, so `bitRate`,
   `frameRate` and `codecTag` can differ.
 
 [Troubleshooting guide](https://github.com/iauti/react-native-nitro-toolkit/blob/main/packages/media-meta/docs/TROUBLESHOOTING.md)
