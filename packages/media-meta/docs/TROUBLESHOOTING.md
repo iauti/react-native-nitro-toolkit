@@ -26,8 +26,8 @@ The native code is not in the app binary.
 - **iOS library:** the user has not granted Photos access. Request it with
   your picker or media library package, then call again.
 - **Android library:** the app needs `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO`
-  (Android 13+) or `READ_EXTERNAL_STORAGE` (older) for MediaStore URIs. Photo
-  picker URIs need none.
+  / `READ_MEDIA_AUDIO` (Android 13+) or `READ_EXTERNAL_STORAGE` (older) for
+  MediaStore URIs. Photo picker URIs need none.
 - **Android "Selected photos":** with partial access, assets outside the
   selection reject with this code. On iOS they resolve `undefined`.
 - **Android, full access missing:** MediaStore hides a row the app may not read.
@@ -40,6 +40,8 @@ The native code is not in the app binary.
 The file exists, but the reader cannot use it:
 
 - It is a directory or another non-regular file.
+- Its attributes cannot be read, or (Android) the provider returns no file
+  for the URI.
 - Its extension says audio or video, but neither the C++ reader nor the
   platform reader can parse it. The file can be truncated, still being
   written, or encrypted (DRM).

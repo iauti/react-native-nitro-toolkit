@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/iauti/react-native-nitro-toolkit/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-lightgrey)
 
 Native packages for working with files and media in React Native on **iOS and
 Android**, built with [Nitro Modules](https://nitro.margelo.com/). Each package
@@ -74,6 +75,22 @@ await MediaSaver.saveFile({ uri: video, collection: 'videos' })
 await Cookies.clearAllCookies()
 ```
 
+## Design principles
+
+- **Native work, typed results.** Each call runs in Swift, Kotlin or shared C++
+  through [Nitro Modules](https://nitro.margelo.com/) (JSI). Results are typed
+  objects, not strings to parse.
+- **No hidden defaults for risky choices.** Overwrite, atomicity and collision
+  behavior are explicit options, so a call does what it says.
+- **Errors you can branch on.** Every package rejects with a coded message, for
+  example `[file-toolkit/invalid-operation]`, and exports a helper that returns the
+  code as a typed union.
+- **Platform differences are documented, not hidden.** Each package README has a
+  table of what differs between iOS and Android.
+- **Small, independent packages.** Install only what you use. A package that
+  needs a permission (Photos) or a provider (sharing) does not add it to apps
+  that do not install it.
+
 ## Requirements
 
 - React Native with the New Architecture. Expo apps need a development build;
@@ -111,8 +128,9 @@ from: downloads and uploads. See the
 Read [Contributing](CONTRIBUTING.md) before you open a pull request. Report
 security problems as described in [Security](SECURITY.md), not in a public issue.
 
-This repository was named `@nitro-toolkit/files` before it held more
-than one package. The npm package of that name did not change.
+Up to 0.1.0, the file package was published as `react-native-nitro-filetoolkit`.
+From 0.2.0, it is `@nitro-toolkit/files`, with the same API. See
+[Migration](docs/MIGRATION.md#existing-toolkit-consumers).
 
 ## License
 

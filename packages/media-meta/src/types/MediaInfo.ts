@@ -18,38 +18,58 @@ import type { VideoTrackInfo } from './VideoTrackInfo'
  * - `'audio'`: `audio` is present; `image` and `video` are missing.
  * - `'unknown'`: all three are missing.
  *
- * @see `MediaInspector.inspect`
+ * TypeScript does not narrow these fields from `kind`. Check the field
+ * itself, such as `if (info.video)`.
+ *
+ * @see {@linkcode MediaInspector.inspect}
  */
 export interface MediaInfo {
-  /** The URI that was inspected, as passed in. */
+  /** The URI that was inspected, exactly as passed in. */
   readonly uri: string
-  /** File or display name, when the source has one. */
+  /** File name, or the provider's display name for a `content://` URI. */
   readonly name?: string
-  /** MIME type from the provider or the file extension. */
+  /** MIME type, such as `video/quicktime`, from the provider or the file extension. */
   readonly mimeType?: string
-  /** Size in bytes, when the source reports one. */
+  /**
+   * File size in bytes. Missing when a `content://` provider does not report
+   * a size.
+   */
   readonly byteCount?: number
   /** When the file itself was last modified. */
   readonly modifiedAt?: Date
+  /** What the file primarily is. Tells which of `image`, `video` and `audio` can be present. */
   readonly kind: MediaKind
-  /** When the photo or video was taken, from EXIF or container metadata. Placeholder dates (before 1971) are left out. */
+  /**
+   * When the photo or video was taken, from EXIF or container metadata.
+   * Placeholder dates (before 1971-01-01) are left out.
+   */
   readonly capturedAt?: Date
-  /** Capture location. On Android, MediaStore redacts it unless the app holds `ACCESS_MEDIA_LOCATION`. */
+  /**
+   * Capture location, from EXIF GPS or the QuickTime ISO 6709 tag.
+   *
+   * @remarks
+   * Android: MediaStore removes it from the bytes unless the app holds
+   * `ACCESS_MEDIA_LOCATION`. Photo picker URIs never carry it.
+   */
   readonly location?: GeoLocation
   /** Playing time in milliseconds, for audio and video. */
   readonly durationMs?: number
   /**
-   * Overall bit rate in bits per second, for audio and video. When the
-   * shared MP4/MOV reader reads the file, it is the sum of each track's sample
-   * bytes over its duration. For other files, iOS sums the tracks' estimated
-   * rates and Android reads the container's value.
+   * Overall bit rate in bits per second (bit/s), for audio and video.
+   *
+   * @remarks
+   * For MP4, MOV, M4A and 3GP files, including fragmented MP4, the shared C++
+   * reader gives the sum of each track's sample bytes over its duration, on
+   * both platforms. For other files, iOS sums the tracks' estimated rates;
+   * Android reads the container's value.
    */
   readonly bitRate?: number
-  /** Present when {@linkcode MediaInfo.kind} is `'image'`. */
+  /** Image dimensions and orientation. Present when {@linkcode MediaInfo.kind} is `'image'`. */
   readonly image?: ImageInfo
-  /** Present when the file has a video track. */
+  /** The first video track. Present when the file has a video track. */
   readonly video?: VideoTrackInfo
-  /** Present when the file has an audio track. */
+  /** The first audio track. Present when the file has an audio track. */
   readonly audio?: AudioTrackInfo
+  /** Descriptive text tags. Always present; each of its fields is optional. */
   readonly tags: MediaTags
 }
