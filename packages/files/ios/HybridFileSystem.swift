@@ -98,7 +98,7 @@ final class HybridFileSystem: HybridFileSystemSpec {
       if options.recursive {
         guard let enumerator = fileManager.enumerator(
           at: directory,
-          includingPropertiesForKeys: [.isDirectoryKey],
+          includingPropertiesForKeys: FileMetadataMapper.listingKeys,
           options: [.skipsHiddenFiles]
         ) else {
           throw FileToolkitError.invalidOperation("cannot enumerate \(directory.path)")
@@ -107,7 +107,7 @@ final class HybridFileSystem: HybridFileSystemSpec {
       } else {
         urls = try fileManager.contentsOfDirectory(
           at: directory,
-          includingPropertiesForKeys: nil,
+          includingPropertiesForKeys: FileMetadataMapper.listingKeys,
           options: [.skipsHiddenFiles]
         )
       }
@@ -118,7 +118,7 @@ final class HybridFileSystem: HybridFileSystemSpec {
         throw FileToolkitError.invalidOperation("cursor is outside the current directory listing")
       }
       let end = min(start + limit, sorted.count)
-      let items = try sorted[start..<end].map { try metadata.info(for: $0) }
+      let items = try sorted[start..<end].map { try metadata.info(forListed: $0) }
       let nextCursor = end < sorted.count ? Self.encodeCursor(end) : nil
       return FilePage(items: items, nextCursor: nextCursor)
     }
