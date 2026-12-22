@@ -1,5 +1,13 @@
 # @nitro-toolkit/files
 
+## 0.2.2
+
+### Patch Changes
+
+- [#12](https://github.com/iauti/react-native-nitro-toolkit/pull/12) [`cf1c85b`](https://github.com/iauti/react-native-nitro-toolkit/commit/cf1c85b5aa7312be65620f2bc5df4b748be31916) Thanks [@gugell](https://github.com/gugell)! - files: Android `copy` uses `FileChannel.transferTo` and is about 2.7× faster for large files; content-URI imports and hashing read 64 KiB at a time. iOS `list` reads the attributes of all entries in one directory pass and no longer stats each entry again, so a listing of 300 files is several times faster.
+  
+  media-meta: on iOS, a file whose type the system does not know (such as MKV) no longer fails with `permission`.
+
 ## 0.2.1
 
 ### Patch Changes

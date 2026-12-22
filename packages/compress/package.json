@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/compress",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Create and extract ZIP archives in React Native with one shared C++ implementation, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",

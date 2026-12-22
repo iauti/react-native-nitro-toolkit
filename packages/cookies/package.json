@@ -1,6 +1,6 @@
 {
   "name": "@nitro-toolkit/cookies",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Read and clear the HTTP cookies of a React Native app, powered by Nitro Modules",
   "type": "module",
   "main": "./lib/index.js",
