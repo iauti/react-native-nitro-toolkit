@@ -5,11 +5,38 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.InputStream
+import java.nio.channels.Channels
 import java.security.MessageDigest
 import java.util.UUID
 
 internal object FileOperations {
   data class Measurement(val count: Long, val bytes: Long)
+
+  /** Buffer for stream copies and hashing: 64 KiB needs 8× fewer reads than the 8 KiB default. */
+  private const val STREAM_BUFFER_BYTES = 64 * 1024
+
+  /**
+   * Copies a regular file with `FileChannel.transferTo`, which the kernel does without moving
+   * the bytes through the JVM. When `transferTo` moves nothing (the source got shorter during the
+   * copy, or the file system does not support it), the rest goes through a stream.
+   */
+  private fun copyFileBytes(source: File, destination: File) {
+    FileInputStream(source).channel.use { input ->
+      FileOutputStream(destination).channel.use { output ->
+        val size = input.size()
+        var position = 0L
+        while (position < size) {
+          val transferred = input.transferTo(position, size - position, output)
+          if (transferred <= 0) {
+            input.position(position)
+            Channels.newInputStream(input).copyTo(Channels.newOutputStream(output), STREAM_BUFFER_BYTES)
+            return
+          }
+          position += transferred
+        }
+      }
+    }
+  }
 
   fun ensureParent(file: File, create: Boolean) {
     val parent = file.parentFile
@@ -33,7 +60,7 @@ internal object FileOperations {
   fun copyInputToFile(input: InputStream, destination: File) {
     ensureParent(destination, true)
     FileOutputStream(destination).use { output ->
-      input.copyTo(output, bufferSize = DEFAULT_BUFFER_SIZE)
+      input.copyTo(output, bufferSize = STREAM_BUFFER_BYTES)
       output.fd.sync()
     }
   }
@@ -65,9 +92,7 @@ internal object FileOperations {
       }
       FileKind.FILE -> {
         ensureParent(destination, true)
-        FileInputStream(source).use { input ->
-          FileOutputStream(destination).use { output -> input.copyTo(output) }
-        }
+        copyFileBytes(source, destination)
       }
     }
   }
@@ -134,7 +159,7 @@ internal object FileOperations {
     }
     val digest = MessageDigest.getInstance(name)
     FileInputStream(file).use { input ->
-      val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+      val buffer = ByteArray(STREAM_BUFFER_BYTES)
       while (true) {
         val count = input.read(buffer)
         if (count < 0) break

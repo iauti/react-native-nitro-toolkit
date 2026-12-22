@@ -12,7 +12,7 @@ struct FileAttributes {
     let values: URLResourceValues
     do {
       values = try url.resourceValues(forKeys: [
-        .nameKey, .fileSizeKey, .contentModificationDateKey, .contentTypeKey, .isRegularFileKey,
+        .nameKey, .fileSizeKey, .contentModificationDateKey, .isRegularFileKey,
       ])
     } catch let error as NSError where error.domain == NSCocoaErrorDomain
       && (error.code == NSFileReadNoSuchFileError || error.code == NSFileNoSuchFileError) {
@@ -33,6 +33,9 @@ struct FileAttributes {
     name = values.name
     byteCount = values.fileSize.map(Double.init)
     modifiedAt = values.contentModificationDate
-    contentType = values.contentType ?? UTType(filenameExtension: url.pathExtension)
+    // The type lookup is a separate read: for a type the system does not know, such as MKV,
+    // it fails with a permission error although the file itself is readable.
+    let systemType = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType
+    contentType = systemType ?? UTType(filenameExtension: url.pathExtension)
   }
 }
