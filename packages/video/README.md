@@ -17,9 +17,9 @@ encoder of the phone.
   for the time iOS gives after the app goes to the background.
 - Android: [Media3 Transformer](https://developer.android.com/media/media3/transformer).
   It reads MP4, MOV, M4V, 3GP, F4V, MKV, WebM, MPEG-TS, FLV and AVI files.
-  Up to 1080p a software decoder comes first, so the CPU decodes while the
-  hardware encodes. On chips where one video unit both decodes and encodes,
-  this is about a third faster.
+  The hardware decoder comes first. On Unisoc chips, where one video unit both
+  decodes and encodes, a software decoder comes first up to 1080p, so the CPU
+  decodes while the hardware encodes.
 - HDR sources are tone-mapped to SDR, so the H.264 output does not look washed out.
 
 ## Requirements
@@ -139,16 +139,18 @@ platform: `start` rejects with `unsupported` in under a second.
 `react-native-compressor` 1.16.0 with the same settings
 (`apps/example/src/bench/video-compress.bench.ts`, 2026-12-31).
 
-| Source | vivo V2419 (Android 15) | iPhone SE 3 (iOS 26.6) |
-| --- | --- | --- |
-| 1080p H.264 MP4, MOV, M4V, 3GP, F4V, FLV | 6.0–6.3 s (compressor 9.8–10.8 s) | 1.8 s (compressor 1.7–1.8 s) |
-| 1080p HEVC MOV | 5.4 s (7.5 s) | 1.8 s (1.7 s) |
-| 4K H.264 MP4 | 10.1 s (10.6 s) | 1.8 s (1.8 s) |
-| Portrait 4K HEVC MOV | 14.5 s (14.9 s) | 1.8 s (1.8 s) |
-| AVI (MPEG-4 Part 2 + MP3) | 7.2 s (7.0 s) | `unsupported` (compressor fails too) |
-| MKV, WebM, MPEG-TS | 5.3–6.6 s (compressor writes a file with no video track) | `unsupported` |
+| Source | Pixel 7a (Android 17) | vivo V2419 (Android 15) | iPhone SE 3 (iOS 26.6) |
+| --- | --- | --- | --- |
+| 1080p H.264 MP4, MOV, M4V, 3GP, F4V | 1.6–1.7 s (compressor 3.7–4.6 s) | 6.0–6.3 s (9.8–10.2 s) | 1.8 s (1.7–1.8 s; F4V `unsupported`) |
+| 1080p H.264 FLV | 1.7 s (compressor fails) | 6.0 s (10.8 s) | `unsupported` |
+| 1080p HEVC MOV | 1.6 s (3.9 s) | 5.4 s (7.5 s) | 1.8 s (1.7 s) |
+| 4K H.264 MP4 | 3.4 s (5.9 s) | 10.1 s (10.6 s) | 1.8 s (1.8 s) |
+| Portrait 4K HEVC MOV | 3.0 s (5.7 s) | 14.5 s (14.9 s) | 1.8 s (1.8 s) |
+| AVI (MPEG-4 Part 2 + MP3) | 2.2 s (compressor fails) | 7.2 s (7.0 s) | `unsupported` (compressor fails too) |
+| MKV, WebM, MPEG-TS | 1.7–1.9 s (compressor writes a file with no video track) | 5.3–6.6 s (same) | `unsupported` |
 
-Android, two at a time: 10 files in 49 s, against 62 s one at a time.
+Android, two at a time, 10 files: 15 s on the Pixel and 49 s on the vivo,
+against 18 s and 62 s one at a time.
 Quality (SSIM against the source, vivo): 0.97 for MP4, MKV, WebM and 4K
 sources, 0.93 for MPEG-TS and FLV. Media3 overshoots the bit rate a little:
 8.0 MB against 7.6 MB from the compressor for the same 10 s at 6 Mbit/s.
