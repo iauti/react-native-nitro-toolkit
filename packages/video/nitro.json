@@ -1,0 +1,30 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "video"
+  ],
+  "ios": {
+    "iosModuleName": "NitroVideo"
+  },
+  "android": {
+    "androidNamespace": [
+      "video"
+    ],
+    "androidCxxLibName": "NitroVideo"
+  },
+  "autolinking": {
+    "VideoCompressor": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridVideoCompressor"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridVideoCompressor"
+      }
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}
