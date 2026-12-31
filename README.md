@@ -17,6 +17,7 @@ installs on its own, so an app links only the native code that it uses.
 | [@nitro-toolkit/compress](packages/compress/README.md) | Create and extract ZIP archives | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/compress.svg)](https://www.npmjs.com/package/@nitro-toolkit/compress) |
 | [@nitro-toolkit/share](packages/share/README.md) | Share files with the system share sheet, and open them in another app | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/share.svg)](https://www.npmjs.com/package/@nitro-toolkit/share) |
 | [@nitro-toolkit/media-saver](packages/media-saver/README.md) | Save files to Photos and MediaStore | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/media-saver.svg)](https://www.npmjs.com/package/@nitro-toolkit/media-saver) |
+| [@nitro-toolkit/video](packages/video/README.md) | Compress videos to H.264 MP4 with the hardware encoder, with progress and cancel | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/video.svg)](https://www.npmjs.com/package/@nitro-toolkit/video) |
 | [@nitro-toolkit/cookies](packages/cookies/README.md) | Read and clear the HTTP cookies of the app | [![npm](https://img.shields.io/npm/v/@nitro-toolkit/cookies.svg)](https://www.npmjs.com/package/@nitro-toolkit/cookies) |
 
 ### Files
@@ -60,6 +61,18 @@ It reads the file header and does not decode the media.
 [API](packages/media-meta/docs/API.md) ·
 [Performance](packages/media-meta/docs/PERFORMANCE.md) ·
 [All guides](packages/media-meta/docs/README.md)
+
+### Video compression
+
+```ts
+import { Video } from '@nitro-toolkit/video'
+
+const compression = Video.createCompression({ sourceUri: clip, maxSize: 1920, bitRate: 6_000_000 })
+compression.addOnProgressListener((progress) => console.log(progress))
+const { uri, byteCount } = await compression.start()
+```
+
+[README](packages/video/README.md)
 
 ### ZIP, sharing, Photos and cookies
 

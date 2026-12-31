@@ -9,6 +9,7 @@
     "@nitro-toolkit/media-meta": "workspace:*",
     "@nitro-toolkit/media-saver": "workspace:*",
     "@nitro-toolkit/share": "workspace:*",
+    "@nitro-toolkit/video": "workspace:*",
     "expo": "~57.0.20",
     "expo-constants": "~57.0.17",
     "expo-document-picker": "~57.0.1",

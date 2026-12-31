@@ -20,6 +20,7 @@
         "@nitro-toolkit/media-meta": "workspace:*",
         "@nitro-toolkit/media-saver": "workspace:*",
         "@nitro-toolkit/share": "workspace:*",
+        "@nitro-toolkit/video": "workspace:*",
         "expo": "~57.0.20",
         "expo-constants": "~57.0.17",
         "expo-document-picker": "~57.0.1",
@@ -52,7 +53,7 @@
     },
     "packages/compress": {
       "name": "@nitro-toolkit/compress",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -72,7 +73,7 @@
     },
     "packages/cookies": {
       "name": "@nitro-toolkit/cookies",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -92,7 +93,7 @@
     },
     "packages/files": {
       "name": "@nitro-toolkit/files",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -112,7 +113,7 @@
     },
     "packages/media-meta": {
       "name": "@nitro-toolkit/media-meta",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -132,7 +133,7 @@
     },
     "packages/media-saver": {
       "name": "@nitro-toolkit/media-saver",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -152,7 +153,27 @@
     },
     "packages/share": {
       "name": "@nitro-toolkit/share",
-      "version": "0.1.0",
+      "version": "0.2.2",
+      "devDependencies": {
+        "@react-native/eslint-config": "0.85.3",
+        "@types/react": "^19.2.15",
+        "eslint": "^9.39.4",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.5",
+        "nitrogen": "0.37.1",
+        "prettier": "^3.8.3",
+        "react-native-nitro-modules": "0.37.1",
+        "typescript": "^6.0.3",
+      },
+      "peerDependencies": {
+        "react": "*",
+        "react-native": "*",
+        "react-native-nitro-modules": ">=0.37.1 <0.38.0",
+      },
+    },
+    "packages/video": {
+      "name": "@nitro-toolkit/video",
+      "version": "0.0.0",
       "devDependencies": {
         "@react-native/eslint-config": "0.85.3",
         "@types/react": "^19.2.15",
@@ -636,6 +657,8 @@
     "@nitro-toolkit/media-saver": ["@nitro-toolkit/media-saver@workspace:packages/media-saver"],
 
     "@nitro-toolkit/share": ["@nitro-toolkit/share@workspace:packages/share"],
+
+    "@nitro-toolkit/video": ["@nitro-toolkit/video@workspace:packages/video"],
 
     "@nodelib/fs.scandir": ["@nodelib/fs.scandir@2.1.5", "", { "dependencies": { "@nodelib/fs.stat": "2.0.5", "run-parallel": "^1.1.9" } }, "sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g=="],
 

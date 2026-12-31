@@ -66,6 +66,16 @@ const packages = [
       'nitrogen/generated/ios/NitroCookieStoreAutolinking.mm',
     ],
   },
+  {
+    directory: 'packages/video',
+    required: [
+      'NitroVideo.podspec',
+      'ios/HybridVideoCompressor.swift',
+      'android/src/main/java/com/margelo/nitro/video/HybridVideoCompressor.kt',
+      'nitrogen/generated/android/NitroVideoOnLoad.cpp',
+      'nitrogen/generated/ios/NitroVideoAutolinking.mm',
+    ],
+  },
 ]
 const requiredInEveryPackage = [
   'LICENSE',
